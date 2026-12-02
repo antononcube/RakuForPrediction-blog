@@ -1,0 +1,162 @@
+# Raku AI-agent Skills
+
+## Introduction
+
+This document describes the creation and usage of the so-called skills for Artificial Intelligence (AI) agents in Raku programming sessions and workflows.
+(**Agent skills** for short.)
+
+Agent skills became popular when the company Anthropic introduced them in the fall of 2025 as AI-agent-reusable folders 
+containing a Markdown file named SKILL.md and sub-folders with scripts and references. SKILL.md starts with 
+YAML-formatted header (with skill's name and description) followed by detailed instructions. 
+AI-agents could discover those detailed instructions and related scripts and references through the so-called *progressive disclosure*.
+
+Agent skills became prominent because the increasingly capable AI-agents could have access tools via Model Context Protocol (MCP)
+or external function execution (aka "function calling") but did not have the corresponding (reliable) know-how. 
+Agent skills provide that know how.
+
+Agent skills became very (explosively?) popular after Anthropic published the skill format as an open standard at 
+[agentskills.io](https://agentskills.io).
+
+This document covers several topics:
+
+- A current collection of skills
+- Practical tips of using AI-agents and skills
+- Creation of AI-agent skills
+- Using Raku to validate Agent skills
+- Programmatic use of Agent skills
+- Future integration plans
+
+---
+
+## Well known agent skills collections
+
+There are multiple repositories of Agent skills. For example:
+
+| Stars (≈) | Repository | Description |
+|------:|------------|-------------|
+| 338k | [mattpocock/skills](https://github.com/mattpocock/skills) | Small, composable engineering skills (“for real engineers”). Includes grill-me, TDD, architecture, triage, etc. |
+| 331k | [obra/superpowers](https://github.com/obra/superpowers) | Full software development methodology (brainstorm → plan → TDD → subagent-driven implementation → review). |
+| 315k | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Agent harness / performance system with skills, memory, security, and research-first practices. |
+| 204k | [anthropics/skills](https://github.com/anthropics/skills) | Official Anthropic reference repo with example skills + Agent Skills spec (includes document skills). |
+| 203k | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Encourages agents to write less, simpler, more minimal code. |
+| 157k | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design intelligence skill for better UI/UX (styles, color, typography, UX rules). |
+| 124k | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Design / frontend taste skill for better-looking agent-built UIs. |
+| 122k | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Production-oriented engineering skills covering spec-to-ship workflows with quality gates. |
+| 120k | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Design commands and vocabulary to polish and review UI work. |
+| 81k | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Multi-phase security audit skill with machine-readable findings. |
+| 81k | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Broad awesome-style list of Claude skills, resources, and tools. |
+| 79k | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Researches recent topics across social and the web, then synthesizes a summary. |
+| 73k | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites text to remove common signs of AI writing. |
+| 64k | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing skills: copy, SEO, CRO, analytics, etc. |
+| 38k | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | Curated collection of 1000+ official and community skills (multi-agent compatible). |
+
+**Remark:** Star counts (from early December 2026) are approximate and change rapidly. 
+**Remark:** Review any skill’s contents -- especially scripts -- before installing!
+
+
+---
+
+## A current collection of Raku-centric skills
+
+The GitHub repository ["Raku-Agent-Skills"](https://github.com/antononcube/Raku-Agent-Skills) has 9 skills that facilitate Raku programming.
+(Well, currently, mostly for my own packages. This is how I test Agent skills over multiple agents, using packages I know well and use often.)
+
+Here is a tabulated list:
+
+| Skill | Description |
+|-------|-------------|
+| [raku-functional-parsers](./skills/raku-functional-parsers) | Parser creation with ["FunctionalParsers"](https://github.com/antononcube/Raku-FunctionalParsers) |
+| [raku-h2o-client-data-manipulation](./skills/raku-h2o-client-data-manipulation) | Data wrangling with ["H2O::Client"](https://github.com/antononcube/Raku-H2O-Client) |
+| [raku-javascript-d3-plots-and-charts](./skills/raku-javascript-d3-plots-and-charts) | Plots and charts with ["JavaScript::D3"](https://github.com/antononcube/Raku-JavaScript-D3) |
+| [raku-javascript-google-charts](./skills/raku-javascript-google-charts) | Plots and charts with ["JavaScript::Google::Charts"](https://github.com/antononcube/Raku-JavaScript-Google-Charts) |
+| [raku-l10n-localizations](./skills/raku-l10n-localizations) | Raku keywords localizations to Bulgarian and Russian. |
+| [raku-literature-search-arxiv](./skills/raku-literature-search-arxiv) | arXiv literature search with Raku ecosystem packages. |
+| [raku-llm-graph-making](./skills/raku-llm-graph-making) | Creation of LLM-graphs provided by ["LLM::Graph"](https://github.com/antononcube/Raku-LLM-Graph) |
+| [raku-number-theory-computations](./skills/raku-number-theory-computations) | Number theory computations with ["Math::NumberTheory"](https://github.com/antononcube/Raku-Math-NumberTheory) |
+| [raku-numerical-integration](./skills/raku-numerical-integration) | Numerical integration computations with ["Math::NIntegrate"](https://github.com/antononcube/Raku-Math-NIntegrate) |
+
+Here is a table of the three Agent skills repositories I have started:
+
+| Stars | Repository | Description |
+|------:|------------|-------------|
+| 0 | [antononcube/Python-Agent-skills](https://github.com/antononcube/Python-Agent-Skills) | Curated collection of 1+ Python programming skills. |
+| 0 | [antononcube/WL-Agent-skills](https://github.com/antononcube/Raku-Agent-Skills) | Curated collection of 9+ Raku programming skills. |
+| 0 | [antononcube/Raku-Agent-skills](https://github.com/antononcube/WL-Agent-Skills) | Curated collection of 1+ Wolfram Language programming skills. |
+
+
+---
+
+## Practical tips of using AI-agents and skills
+
+Here are a few practical tips on using AI-agents and skills for privacy / security point of view:
+
+- ***Strongly consider*** using AI-agents in [Docker](https://www.docker.com), [Apple Container](https://github.com/apple/container), [DevPod](https://devpod.sh), [Fly.io](https://fly.io), etc.
+- Determine do you want to use the AI-agent in Terminal app via Command Line Interface (CLI) or over certain Integrated Development Environment (IDE) app.
+  - Below is a screenshot of using Docker image via Visual Studio Code on macOS.
+- Consider using AI-agents that easily connect to locally run models via [llamafile](https://github.com/mozilla-ai/llamafile) or [Ollama](https://ollama.com).
+  - Prefer local or self-hosted model endpoints over cloud APIs for sensitive work
+  - Verify that the chosen remote model provider does not retain or train on your prompts/completions
+- Consider using open sources agents (like [Pi](https://pi.dev)) instead of the "big tech" ones (like, Gemini, Claude, Codex, etc.)
+  - For an overview and links see the GitHub repository ["e2b-dev/awesome-ai-agents"](https://github.com/e2b-dev/awesome-ai-agents). 
+- Establish workflows for Agent skills use via programmatic invocation -- as demonstrated below.
+- Run agents with the least privilege possible: mount only the specific directories.
+- Prefer ephemeral / throwaway environments.
+- Restrict network access.
+- Treat skills as untrusted code. Review SKILL.md files and any accompanying scripts before installing or enabling them.
+- Keep secrets out of the agent’s context. 
+  - Never paste API keys, tokens, or passwords into prompts.
+- Version-pin _both_ the agent _and_ the skills you use, and periodically re-review them. 
+  - Skills and agent codebases can change -- an update may introduce new tools, network behavior, or data-handling (which you might not like).
+
+---
+
+## Creation of AI-agent skills
+
+It is likely that prompt engineering is going to morph, or be replaced, by skills engineering. 
+Most AI-agents have a skill to create Agent skills, therefore, often it is enough to provide a sufficiently good
+first version of the skill. (Name, description, know how, and optional scripts and references.)
+This can be further facilitated by having procedures that validate Agent skills -- i.e. check if a certain directory
+have the format described at [agentskills.io](https://agentskills.io).
+
+---
+
+## Using Raku to validate Agent skills
+
+---
+
+## Programmatic use of Agent skills
+
+---
+
+## Future integration plans
+
+### Skills
+
+A few months ago I made [a call for Raku-centric skills](https://www.reddit.com/r/rakulang/s/2ivkYUp8vB).
+The one suggested is obvious -- searching Raku's official documentation.
+
+Here is a list of Raku Agent skills I see as both helpful for me and "generic" Raku programmers:
+
+- `raku-regression-workflows` : Quantile Regression and Least Squares Fit computations
+- `raku-cli-file-search` : ["App::Rak"](https://raku.land/zef:lizmat/App::Rak) usage
+- `raku-doc-finder` :  Raku documentation search with correct web links
+- `raku-llm-pipelines`: LLM pipelines created with ["LLM::Functions"](https://github.com/antononcube/Raku-LLM-Functions) and ["LLM::Prompts"](https://github.com/antononcube/Raku-LLM-Prompts).
+- `raku-graph-creation-and-plottung` : Graphs (networks) creation and plotting with ["Graph"](https://github.com/antononcube/Raku-Graph) and ["JavaScript::D3"](https://github.com/antononcube/Raku-JavaScript-D3).
+- `raku-gui-making` : *most likely to be based on ["GUI::Wings"](https://github.com/ash/raku-modules/tree/main/GUI-Wings)*.
+
+***And, yes, please feel free to suggest Agent skills, and/or implement your own (and tell the Raku community.)***
+
+### Integration
+
+The following two integrations process the `--skills` option:
+- Chat cells of [Jupyter::Chatbook](https://raku.land/zef:antononcube/Jupyter::Chatbook)
+- The CLI scripts `llm-chat` and `llm-chat-meta` of [Chatnik](https://raku.land/zef:antononcube/Chatnik)
+
+Those integrations are obvious and almost "immediate" given the chat-object-with-skills workflow demonstrated above. 
+The reason they are not implemented yet is the dependence of "LLM::Resources" on the _heavy_ "DSL::Translators". 
+(I plan to do those required refactoring and implementations soon.)
+
+---
+
+## References
+
