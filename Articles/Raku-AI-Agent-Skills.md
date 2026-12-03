@@ -74,8 +74,8 @@ Here is a table of the three Agent skills repositories I have started:
 | Stars | Repository | Description |
 |------:|------------|-------------|
 | 0 | [antononcube/Python-Agent-skills](https://github.com/antononcube/Python-Agent-Skills) | Curated collection of 1+ Python programming skills. |
-| 0 | [antononcube/WL-Agent-skills](https://github.com/antononcube/Raku-Agent-Skills) | Curated collection of 9+ Raku programming skills. |
-| 0 | [antononcube/Raku-Agent-skills](https://github.com/antononcube/WL-Agent-Skills) | Curated collection of 1+ Wolfram Language programming skills. |
+| 0 | [antononcube/Raku-Agent-skills](https://github.com/antononcube/Raku-Agent-Skills) | Curated collection of 9+ Raku programming skills. |
+| 0 | [antononcube/WL-Agent-skills](https://github.com/antononcube/WL-Agent-Skills) | Curated collection of 1+ Wolfram Language programming skills. |
 
 
 ---
@@ -239,48 +239,7 @@ e => $conf
 
 The following diagram shows the three main stages of how `llm-synthesize` uses agent skills: (i) skill discovery and prompt generation,  (ii) tool construction, and (iii) LLM configuration augmentation. It also shows the deferred loading of complete skill instructions.
 
-```mermaid
-flowchart TD
-    A["llm-configuration-with-skills"] --> B["skills-configuration-arguments"]
-
-    subgraph SP["1. Skill discovery and prompt generation"]
-        C["skills-prompt"] --> D["Resolve skill directories"]
-        D --> DRW{"Whatever?"}
-        DRW --> |yes|DRGet["<code>DEFAULT_AI_SKILLS_DIR<br>// ~/.codex/skills<br>// ~/.claude/skills</code>"]
-        DRGet --> E["Filter valid skill directories"]
-        DRW --> |no|E
-        E --> F["Parse skill frontmatter"]
-        F --> G["Generate XML or JSON prompt"]
-        G --> H["Prepend instructions"]
-        F --> I["Map skill names to directories"]
-    end
-
-    B --> C
-
-    subgraph TC["2. Configuration arguments"]
-        H --> J["Skills prompt"]
-        I --> K["LLM::Tool: activate-skill"]
-        J --> L["Configuration arguments"]
-        K --> L
-    end
-
-    subgraph LC["3. LLM configuration augmentation"]
-        L --> M{"Non-empty<br>prompt?"}
-        M -->|Yes| N["Extend existing prompts and tools"]
-        M -->|No| O["Preserve existing arguments"]
-        N --> P["llm-configuration"]
-        O --> P
-    end
-
-    subgraph RT["4. Runtime skill activation"]
-        Q["LLM selects relevant skill"] --> R["activate-skill(skill-name)"]
-        R --> S["Read and parse SKILL.md"]
-        S --> T["Return complete skill instructions"]
-    end
-
-    P --> Q
-    K -.-> R
-```
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/Raku-AI-Agent-Skills/Raku-llm-synthesize-with-skills-flowchart-TD-light-mode.png)
 
 The principal architectural pattern is **progressive disclosure of agent skills**:
 
