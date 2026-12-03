@@ -15,6 +15,7 @@ This document covers several topics:
 - Well known collections of skills
 - A collection of Raku-centric skills
 - Practical tips of using AI-agents and skills
+- Demonstration (screenshot and comments)
 - Creation of AI-agent skills
 - Using Raku to validate Agent skills
 - Programmatic use of Agent skills
@@ -103,7 +104,19 @@ Here is a list of practical tips on using AI-agents and skills for privacy or se
 - Version-pin _both_ the agent _and_ the skills you use, and periodically re-review them. 
   - Skills and agent codebases can change -- an update may introduce new tools, network behavior, or data-handling (which you might not like).
 
-![](./Diagrams/Raku-AI-Agent-Skills/Raku-Jypyter-notebook-by-Codex-2.png)
+---
+
+## Demonstration
+
+The following screenshot demonstrates the use of the AI-agent Codex in VS Code Dev container environment.
+
+- Examine the prompt at the top of the leftmost panel
+- Note that the first reasoning step shows the use of numerical integration skill (or guidance)
+- Also, a skill (or guidance) is found for the D3.js plot
+- The resulting notebook is a correct Jupyter notebook with correct executable Raku code
+- The rest of session screenshots can be seen [here](https://github.com/antononcube/RakuForPrediction-blog/tree/main/Articles/Diagrams/Raku-AI-Agent-Skills).
+
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/Raku-AI-Agent-Skills/Raku-Jypyter-notebook-by-Codex-2.png)
 
 ---
 
