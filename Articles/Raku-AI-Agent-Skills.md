@@ -103,6 +103,8 @@ Here is a list of practical tips on using AI-agents and skills for privacy or se
 - Version-pin _both_ the agent _and_ the skills you use, and periodically re-review them. 
   - Skills and agent codebases can change -- an update may introduce new tools, network behavior, or data-handling (which you might not like).
 
+![](./Diagrams/Raku-AI-Agent-Skills/Raku-Jypyter-notebook-by-Codex-2.png)
+
 ---
 
 ## Creation of AI-agent skills
