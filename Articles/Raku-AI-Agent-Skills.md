@@ -125,14 +125,26 @@ Here is the usage message of CLI script `agent-skill-validation`:
 ```shell
 agent-skill-validation --help
 ```
+```
+# Usage:
+#   agent-skill-validation.raku <skill-dir> [--boolean|--bool] -- Verify is a given directory a valid agent skill.
+#   
+#     <skill-dir>         Agent skill directory
+#     --boolean|--bool    Whether to give a Boolean results or not. [default: False]
+```
 
 Here is an example usage:
 
 ```shell
 agent-skill-validation .
 ```
+```
+# [
+#   "Missing required file: SKILL.md"
+# ]
+```
 
-The package "LLM::Resources" also provides the sub `is-valid-agent-skill`.
+The package "LLM::Resources" also provides the sub `is-valid-agent-skill` (used below).
 
 
 ---
@@ -145,7 +157,7 @@ This section demonstrates how to use agent skills in Raku sessions via ["LLM::Fu
 
 Load packages:
 
-```
+```raku
 use LLM::Functions;
 use LLM::Resources;
 use LLM::Prompts;
@@ -158,11 +170,25 @@ my $dir = $*HOME.add(<.codex skills>);
 my @skill-dirs = dir($dir).grep(*.&is-valid-agent-skill);
 .say for @skill-dirs».basename.sort
 ```
+```
+# raku-functional-parsers
+# raku-h2o-client-data-manipulation
+# raku-javascript-d3-plots-and-charts
+# raku-javascript-google-charts
+# raku-l10n-localizations
+# raku-literature-search-arxiv
+# raku-llm-graph-making
+# raku-number-theory-computations
+# raku-numerical-integration
+```
 
 Create an LLM access configuration that uses the AI-agent skills:
 
 ```raku
 my $conf = llm-configuration('chatgpt', skills => @skill-dirs, max-tokens => 8192, model => 'gpt-5.6-luna', reasoning-effort => 'none');
+```
+```
+# LLM::Configuration(:name("chatgpt"), :model("gpt-5.6-luna"), :module("WWW::OpenAI"), :max-tokens(8192), :prompts-count(1))
 ```
 
 Generate an LLM result for a numerical integration computation command, [AA2]:
@@ -174,6 +200,21 @@ my $res = llm-synthesize([
 ],
 e => $conf
 ):!echo
+```
+```
+# use Math::NIntegrate;
+# 
+# my %result = nintegrate(
+#     -> $x { 1 / $x.sqrt },
+#     <x 0 1>,
+#     method         => 'gauss-kronrod',
+#     precision-goal => 10,
+#     max-recursion  => 20,
+#     :pairs,
+# );
+# 
+# say %result<integral>;
+# say %result<error>;
 ```
 
 **Remark:** The sub `llm-prompt` is provided by the package ["LLM::Prompts"](https://raku.land/zef:antononcube/LLM::Prompts), [AAp2], which also has 233 prompts.
