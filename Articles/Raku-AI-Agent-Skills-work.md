@@ -74,8 +74,8 @@ Here is a table of the three Agent skills repositories I have started:
 | Stars | Repository | Description |
 |------:|------------|-------------|
 | 0 | [antononcube/Python-Agent-skills](https://github.com/antononcube/Python-Agent-Skills) | Curated collection of 1+ Python programming skills. |
-| 0 | [antononcube/WL-Agent-skills](https://github.com/antononcube/Raku-Agent-Skills) | Curated collection of 9+ Raku programming skills. |
-| 0 | [antononcube/Raku-Agent-skills](https://github.com/antononcube/WL-Agent-Skills) | Curated collection of 1+ Wolfram Language programming skills. |
+| 0 | [antononcube/Raku-Agent-skills](https://github.com/antononcube/Raku-Agent-Skills) | Curated collection of 9+ Raku programming skills. |
+| 0 | [antononcube/WL-Agent-skills](https://github.com/antononcube/WL-Agent-Skills) | Curated collection of 1+ Wolfram Language programming skills. |
 
 
 ---
