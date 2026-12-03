@@ -24,7 +24,7 @@ This document covers several topics:
 - Creation of AI-agent skills
 - Using Raku to validate Agent skills
 - Programmatic use of Agent skills
-- Future integration plans
+- Future plans
 
 ---
 
@@ -58,7 +58,7 @@ There are multiple repositories of Agent skills. For example:
 
 ## A current collection of Raku-centric skills
 
-The GitHub repository ["Raku-Agent-Skills"](https://github.com/antononcube/Raku-Agent-Skills) has 9 skills that facilitate Raku programming.
+The GitHub repository ["Raku-Agent-Skills"](https://github.com/antononcube/Raku-Agent-Skills), [AAr1], has 9 skills that facilitate Raku programming.
 (Well, currently, mostly for my own packages. This is how I test Agent skills over multiple agents, using packages I know well and use often.)
 
 Here is a tabulated list:
@@ -93,6 +93,7 @@ Here are a few practical tips on using AI-agents and skills for privacy / securi
 - ***Strongly consider*** using AI-agents in [Docker](https://www.docker.com), [Apple Container](https://github.com/apple/container), [DevPod](https://devpod.sh), [Fly.io](https://fly.io), etc.
 - Determine do you want to use the AI-agent in Terminal app via Command Line Interface (CLI) or over certain Integrated Development Environment (IDE) app.
   - Below is a screenshot of using Docker image via Visual Studio Code on macOS.
+  - Beware that your IDE might AI-agent enabled and collecting telemetric data of you interactions.  
 - Consider using AI-agents that easily connect to locally run models via [llamafile](https://github.com/mozilla-ai/llamafile) or [Ollama](https://ollama.com).
   - Prefer local or self-hosted model endpoints over cloud APIs for sensitive work
   - Verify that the chosen remote model provider does not retain or train on your prompts/completions
@@ -122,24 +123,142 @@ have the format described at [agentskills.io](https://agentskills.io).
 
 ## Using Raku to validate Agent skills
 
+The package ["LLM::Resources"](https://raku.land/zef:antononcube/LLM::Resources), [AAp3], provides the class `AgentSkillValidator`
+and the CLI script `agent-skill-validation` that checks whether a directory is a valid agent skill under the [agentskills.io](https://agentskills.io) conventions.
+
+Here is the usage message of CLI script `agent-skill-validation`:
+
+```shell
+agent-skill-validation --help
+```
+
+Here is an example usage:
+
+```shell
+agent-skill-validation .
+```
+
+The package "LLM::Resources" also provides the sub `is-valid-agent-skill`.
+
+
 ---
 
 ## Programmatic use of Agent skills
 
+This section demonstrates how to use Agent skills in Raku sessions via "LLM::Functions" framework, [AAp1]. 
+
+### Simple LLM-synthesis
+
+Load packages:
+
+```
+use LLM::Functions;
+use LLM::Resources;
+use LLM::Prompts;
+```
+
+Get skill directories from a default location ("~/.codex/skills") and print their names:
+
+```raku
+my $dir = $*HOME.add(<.codex skills>);
+my @skill-dirs = dir($dir).grep(*.&is-valid-agent-skill);
+.say for @skill-dirs».basename.sort
+```
+
+Create an LLM access configuration that uses the AI-agent skills:
+
+```raku
+my $conf = llm-configuration('chatgpt', skills => @skill-dirs, max-tokens => 8192, model => 'gpt-5.6-luna', reasoning-effort => 'none');
+```
+
+Generate an LLM result for a numerical integration computation command, [AA2]:
+
+```raku
+my $res = llm-synthesize([
+    llm-prompt('NothingElse')('Raku'),
+    'I want to compute the integral of 1/sqrt(x) over the range [0, 1] using Gauss-Kronrod rule.',
+],
+e => $conf
+):!echo
+```
+
+**Remark:** The sub `llm-prompt` is provided by the package ["LLM::Prompts"](https://raku.land/zef:antononcube/LLM::Prompts), [AAp2], which also has 233 prompts.
+
+Here is flowchart of how `llm-synthesize` uses Agent skills:   
+
+```mermaid
+flowchart TD
+    A["llm-configuration-with-skills"] --> B["skills-configuration-arguments"]
+
+    subgraph SP["1. Skill discovery and prompt generation"]
+        C["skills-prompt"] --> D["Resolve skill directories"]
+        D --> DRW{"Whatever?"}
+        DRW --> |yes|DRGet["<code>DEFAULT_AI_SKILLS_DIR<br>// ~/.codex/skills<br>// ~/.claude/skills</code>"]
+        DRGet --> E["Filter valid skill directories"]
+        DRW --> |no|E
+        E --> F["Parse skill frontmatter"]
+        F --> G["Generate XML or JSON prompt"]
+        G --> H["Prepend instructions"]
+        F --> I["Map skill names to directories"]
+    end
+
+    B --> C
+
+    subgraph TC["2. Configuration arguments"]
+        H --> J["Skills prompt"]
+        I --> K["LLM::Tool: activate-skill"]
+        J --> L["Configuration arguments"]
+        K --> L
+    end
+
+    subgraph LC["3. LLM configuration augmentation"]
+        L --> M{"Non-empty<br>prompt?"}
+        M -->|Yes| N["Extend existing prompts and tools"]
+        M -->|No| O["Preserve existing arguments"]
+        N --> P["llm-configuration"]
+        O --> P
+    end
+
+    subgraph RT["4. Runtime skill activation"]
+        Q["LLM selects relevant skill"] --> R["activate-skill(skill-name)"]
+        R --> S["Read and parse SKILL.md"]
+        S --> T["Return complete skill instructions"]
+    end
+
+    P --> Q
+    K -.-> R
+```
+
+The principal architectural pattern is **progressive disclosure of agent skills**:
+
+- **Discovery:** Only skill names and descriptions are initially collected.
+- **Registration:** The skills prompt and the `activate-skill` tool are added to the LLM configuration.
+- **Activation:** The LLM requests complete instructions for a relevant skill on demand.
+
+### Via a chat object
+
+It is nice to have LLM-chat objects prompted to use AI skills (ready to be activated). Here is example code:
+
+```raku, eval=FALSE
+my $conf = llm-configuration('chatgpt', skills => @skill-dirs, max-tokens => 8192, model => 'gpt-5.1', reasoning-effort => 'none');
+my $chat = LLM::Functions::Chat.new(llm-evaluator => LLM::Functions::EvaluatorChat.new(:$conf), chat-id => 'raku-skilled-chat-object-' ~ now.DateTime.Str);
+say $chat.eval(llm-prompt('NothingElse')('Raku') ~ "\n\nCompute the primitive roots of 73.");
+```
+
 ---
 
-## Future integration plans
+## Future plans
 
 ### Skills
 
 A few months ago I made [a call for Raku-centric skills](https://www.reddit.com/r/rakulang/s/2ivkYUp8vB).
 The one suggested is obvious -- searching Raku's official documentation.
 
-Here is a list of Raku Agent skills I see as both helpful for me and "generic" Raku programmers:
+Here is a list of Raku Agent skills I see as both helpful for me and "typical" Raku programmers:
 
-- `raku-regression-workflows` : Quantile Regression and Least Squares Fit computations
-- `raku-cli-file-search` : ["App::Rak"](https://raku.land/zef:lizmat/App::Rak) usage
-- `raku-doc-finder` :  Raku documentation search with correct web links
+- `raku-regression-workflows` : Quantile Regression and Least Squares Fit computations.
+- `raku-cli-file-search` : ["App::Rak"](https://raku.land/zef:lizmat/App::Rak) usage. ([AA1] shows how to use few-shot training.)
+- `raku-doc-finder` :  Raku documentation search with correct web links.
 - `raku-llm-pipelines`: LLM pipelines created with ["LLM::Functions"](https://github.com/antononcube/Raku-LLM-Functions) and ["LLM::Prompts"](https://github.com/antononcube/Raku-LLM-Prompts).
 - `raku-graph-creation-and-plottung` : Graphs (networks) creation and plotting with ["Graph"](https://github.com/antononcube/Raku-Graph) and ["JavaScript::D3"](https://github.com/antononcube/Raku-JavaScript-D3).
 - `raku-gui-making` : *most likely to be based on ["GUI::Wings"](https://github.com/ash/raku-modules/tree/main/GUI-Wings)*.
@@ -159,4 +278,22 @@ The reason they are not implemented yet is the dependence of "LLM::Resources" on
 ---
 
 ## References
+
+### Articles, blog posts
+
+[AA1] Anton Antonov, ["TLDR LLM solutions for software manuals"](https://rakuforprediction.wordpress.com/2023/08/15/tldr-llm-solutions-for-software-manuals/), (2023), [RakuForPrediction at WordPress](https://rakuforprediction.wordpress.com).
+
+[AA2] Anton Antonov, ["Three Big Advancements in Raku Numerics"](https://rakuforprediction.wordpress.com/2026/11/24/three-big-advancements-in-raku-numerics/), (2026), [RakuForPrediction at WordPress](https://rakuforprediction.wordpress.com).
+
+### Packages
+
+[AAp1] Anton Antonov, [LLM::Functions, Raku package](https://github.com/antononcube/Raku-LLM-Functions), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
+
+[AAp2] Anton Antonov, [LLM::Prompts, Raku package](https://github.com/antononcube/Raku-LLM-Prompts), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
+
+[AAp3] Anton Antonov, [LLM::Resources, Raku package](https://github.com/antononcube/Raku-LLM-Resources), (2026), [GitHub/antononcube](https://github.com/antononcube).
+
+### Repositories
+
+[AAr1] Anton Antonov, [Raku-Agent-Skills](https://github.com/antononcube/Raku-Agent-Skills), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
