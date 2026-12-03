@@ -190,7 +190,12 @@ e => $conf
 
 **Remark:** The sub `llm-prompt` is provided by the package ["LLM::Prompts"](https://raku.land/zef:antononcube/LLM::Prompts), [AAp2], which also has 233 prompts.
 
-Here is flowchart of how `llm-synthesize` uses Agent skills:   
+Here is a flowchart of how `llm-synthesize` uses Agent skills:
+The following diagram shows the three main stages of how `llm-synthesize` uses Agent skills: 
+(i) skill discovery and prompt generation,
+(ii) tool construction, and
+(ii) LLM configuration augmentation. 
+It also shows the deferred loading of complete skill instructions.
 
 ```mermaid
 flowchart TD
