@@ -119,6 +119,12 @@ first version of the skill. (Name, description, know how, and optional scripts a
 This can be further facilitated by having procedures that validate Agent skills -- i.e. check if a certain directory
 have the format described at [agentskills.io](https://agentskills.io).
 
+For some of the Agent skills I created I did fairly extensive preparation. For example, for the skill
+[`raku-number-theory-computations`](https://github.com/antononcube/Raku-Agent-Skills/tree/main/skills/raku-number-theory-computations) 
+I prepared programmatically a name-and-description table for all subs of 
+["Math::NumberTheory"](https://raku.land/zef:antononcube/Math::NumberTheory), [AAp4] -- 
+see the notebook ["Math-NumberTheory-subs-table.ipynb"](https://github.com/antononcube/Raku-Agent-Skills/blob/main/docs/Math-NumberTheory-subs-table.ipynb)
+
 ---
 
 ## Using Raku to validate Agent skills
@@ -292,6 +298,8 @@ The reason they are not implemented yet is the dependence of "LLM::Resources" on
 [AAp2] Anton Antonov, [LLM::Prompts, Raku package](https://github.com/antononcube/Raku-LLM-Prompts), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
 
 [AAp3] Anton Antonov, [LLM::Resources, Raku package](https://github.com/antononcube/Raku-LLM-Resources), (2026), [GitHub/antononcube](https://github.com/antononcube).
+
+[AAp3] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
 
 ### Repositories
 
