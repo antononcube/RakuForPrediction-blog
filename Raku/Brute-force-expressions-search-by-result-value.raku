@@ -1,132 +1,51 @@
+#!/usr/bin/env raku
+use v6.d;
 
-use Math::NumberTheory;
-use MONKEY-SEE-NO-EVAL;
+my %*SUB-MAIN-OPTS = :named-anywhere;
 
-my $target = 2027;
-#my $target = 1013;
-my $sample-size = 1_000_000;
+#| Brute force of arithmetic expressions that yield target result.
+sub MAIN(
+        Numeric:D $target,                #= Target numerical result.
+        Str:D :$digits = '123456789',     #= Digits to use in the arithmetic expressions (order is preserved).
+        UInt:D :s(:$sample-size) = 1_000, #= Sample of candidates to check.
+        Numeric:D :tol(:$tolerance) = 1,  #= Tolerance of found candidates.
+        UInt:D :d(:$degree) = 1,          #= Number of cores to use for parallel computations.
+         ) {
 
-sub postfix:<!>(UInt:D $n) { [*] 1..$n }
+    use MONKEY-SEE-NO-EVAL;
 
-#say (9!);
+    sub postfix:<!>(UInt:D $n) {
+        [*] 1 .. $n
+    }
 
-#my @digits = 1...9;
-my @digits = (1...9).reverse;
-#my @digits = 3...9;
+    my @digits = $digits.comb>>.Int;
 
-say (:@digits);
+    say "Using the digits: {@digits.raku}";
 
-my @signs = '', 'e0+', 'e0-', 'e0*', 'e0**', 'e0/', '!+', '!-', '!/', '!*';;
+    my @signs = '', 'e0+', 'e0-', 'e0*', 'e0**', 'e0/', '!+', '!-', '!/', '!*';
 
-my @candidates = (@digits Z @signs.roll(@digits.elems - 1)).flat.push(@digits.tail).join xx $sample-size;
+    my @candidates = (@digits Z @signs.roll(@digits.elems - 1)).flat.Array.push(@digits.tail).join xx $sample-size;
 
-@candidates = @candidates.unique;
+    @candidates = @candidates.unique;
 
-say "sample of 6 from {@candidates.elems} candidates:";
-.say for @candidates.pick(6);
+    say "Sample of 6 from { @candidates.elems } candidates:";
+    .say for @candidates.pick(6);
 
-my $degree = 6;
-my $batch = ceiling(@candidates.elems / $degree);
-my $tStart = now;
+    my $batch = ceiling(@candidates.elems / $degree);
+    my $tStart = now;
 
-my %candidateResults = @candidates.race(:$degree, :$batch).map({ my $res = try $_.EVAL; $! ?? ($_ => 0) !! ($_ => $res) });
+    my %candidateResults = @candidates.race(:$degree, :$batch).map({
+        my $res = try $_.EVAL;
+        $! ?? ($_ => 0) !! ($_ => $res)
+    });
 
-my $tEnd = now;
+    my $tEnd = now;
 
-say "Total time: {$tEnd - $tStart}, per EVAL: {($tEnd - $tStart) / (@candidates.elems / $degree)}";
+    say "Total time: { $tEnd - $tStart }, per EVAL: { ($tEnd - $tStart) / (@candidates.elems / $degree) }";
 
-say "sample result :";
-.say for %candidateResults.Array.pick(6);
+    say "Sample result :";
+    .say for %candidateResults.Array.pick(6);
 
-say "close to $target :";
-.say for |%candidateResults.grep({ abs($_.value - $target) ≤ 0.95 });
-
-
-## Search for 2027 expressions
-
-#`[
-close to 2027 :
-1e0/2!*34e0*5!-6e0-7e0-8e0+9 => 2028
-1!+2!+3!+4e0*567e0*8e0/9 => 2025
-1e0/2!*34e0*5!-6e0-7e0+8e0-9 => 2026
-1e0*2!*3e0/4!*5!*67e0+8e0+9 => 2027
-1e0+2e0/3e0*45e0*67e0+8e0+9 => 2028
-12e0*34e0*5e0-6e0-7e0-8e0/9 => 2026.111111111111
-1e0/2e0*34e0*5!-6e0-7e0+8e0/9 => 2027.888888888889
-1e0/2e0/3e0/4e0/5e0*6e0*7!*8e0+9 => 2025
-1!*2e0**3!-4e0+5e0/6!*7e0*8!+9 => 2028.9999999999998
-12e0/3e0/4e0/5!*6e0*7!*8e0+9 => 2025
-1e0+2e0*3e0/4e0/5e0/6e0*7!*8e0+9 => 2025.9999999999998
-1e0/2!*3e0*4!*56e0+7e0/8!+9 => 2025.0001736111112
-1!+2e0*3e0/4!*5!*67e0+8e0+9 => 2028
-1e0-2e0**3!-4e0*5!*6e0+7!-8e0*9 => 2025
-12e0*3e0*4e0/56e0*789 => 2028.8571428571431
-1e0/2e0*34e0*5!-6e0-7e0-8e0/9 => 2026.111111111111
-1!+2e0+3e0*4!+5e0/6!*7e0*8!-9 => 2025.9999999999998
-1e0/2e0*34e0*5!-6e0-78e0/9 => 2025.3333333333333
-1e0+23e0/456e0*7!*8e0-9 => 2025.6842105263156
-12e0*3!*4!+5e0*6e0*7e0+89 => 2027
-]
-
-#`[
-1!-2e0**3!+4e0*5!*6e0-789 => 2028
-1!+2e0+3e0/4!*5e0**6e0+78e0-9 => 2025.125
-12e0/3!*4e0**5e0+67e0-89 => 2026
-12e0/3e0/4e0/5!*6e0*7!*8e0+9 => 2025
-123e0/4!*56e0*7e0+8e0+9 => 2026
-1e0*2e0+345e0*6e0-7e0*8e0+9 => 2025
-1e0+23e0/456e0*7!*8e0-9 => 2025.6842105263156
-12e0+3e0*4e0/5e0/6e0*7!-8e0+9 => 2028.9999999999998
-1e0+2!+345e0*6e0-7e0*8e0+9 => 2026
-12e0*34e0*5e0-6e0-7e0/8e0*9 => 2026.125
-1e0/2e0*34e0*5!-6e0-7e0-8e0+9 => 2028
-1e0**234e0/5!*6e0*7!*8e0+9 => 2025
-1!+23e0**4e0*5e0/6!-7e0+89 => 2026.3402777777778
-1e0+2!*3!*4e0**5e0/6e0-7e0-8e0-9 => 2025
-1e0+2e0/3e0*45e0*67e0+8e0+9 => 2028
-1e0**2e0**3e0/4e0*5!*67e0+8e0+9 => 2027
-]
-
-#`[
-1e0*2!*3e0/4!*5!*67e0+8e0+9 => 2027
-1e0+2e0-34e0*5!+678e0*9 => 2025
-1!+2e0**3!-4!+5e0**6e0/7e0*8e0/9 => 2025.1269841269843
-1e0/2e0*34e0*5!-6e0+7e0/8!-9 => 2025.0001736111112
-1e0/2e0*3e0*4e0/5!*6!*7e0*8e0+9 => 2025
-1e0/2e0*3e0*4!*56e0+7e0/8!+9 => 2025.0001736111112
-1e0/2!*34e0*5!-6e0-7e0-8e0+9 => 2028
-1!+2e0*3!*4e0**5e0/6e0-7e0-8e0-9 => 2025
-12e0+3e0*4e0/5e0/6e0*7!-8e0+9 => 2028.9999999999998
-12e0+3e0/45e0*6e0*7!-8e0+9 => 2029
-1e0*2e0**3!*4!-5e0-6e0+7e0*8e0*9 => 2029
-1e0+2e0**3!+45e0*6e0*7e0+8e0*9 => 2027
-1e0-2e0**3!-4!*5!+6!*7e0-8e0*9 => 2025
-1e0/2!*34e0*5!-6e0-7e0/8e0*9 => 2026.125
-]
-
-#`[
-3!+4e0/5!*6e0*7!+8e0-9 => 1013
-3!+4e0*5!+67e0*8e0-9 => 1013
-3!*4e0**5e0-6!*7e0-89 => 1015
-3!*4e0*5e0*67e0/8e0+9 => 1014
-345e0+678e0-9 => 1014
-3!+4e0**5e0-6e0-7e0/8!-9 => 1014.9998263888889
-3!-4!*5!+6e0**7e0/8e0/9 => 1014
-34e0*5e0*6e0-7e0+8e0/9 => 1013.8888888888889
-3!*4e0**5e0/6e0+7e0-8e0-9 => 1014
-3!*45e0+6!+7e0+8e0+9 => 1014
-3!+4e0/5!*6e0*7!+8e0/9 => 1014.8888888888889
-3!+4e0**5e0-6e0/7e0*8e0-9 => 1014.1428571428571
-3e0+4e0**5e0-6e0-7e0+8e0-9 => 1013
-3!+4e0**5e0+6e0/7!-8e0-9 => 1013.0011904761905
-3!+4e0/5!*6e0*7!-8e0/9 => 1013.1111111111111
-3e0+4e0**5e0-6e0-7e0-8e0/9 => 1013.1111111111111
-3!+4e0**5e0+6e0/7e0-8e0-9 => 1013.8571428571429
-3e0-4e0+5!*67e0/8e0+9 => 1013
-]
-
-#`[
-98e0+76e0+5e0+43e0**2e0-1 => 2027
-98e0*7e0+6!+5e0**4e0-3!+2!*1 => 2027
-9e0/8!+7!+6e0+5e0-4!*3!*21 => 2027.000223214286
-]
+    say "Close to $target :";
+    .say for |%candidateResults.grep({ abs($_.value - $target) ≤ $tolerance });
+}
