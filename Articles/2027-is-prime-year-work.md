@@ -1,0 +1,503 @@
+# 2027 Is Prime Year
+
+Anton Antonov  
+[RakuForPrediction at WordPress](https://rakuforprediction.wordpress.com)  
+November-December 2026
+
+---
+
+## Introduction
+
+This document ([notebook](https://github.com/antononcube/RakuForPrediction-blog/blob/main/Notebooks/Jupyter/2027-is-prime-year.ipynb)) discusses number theory properties and relationships of the integer 2027.
+
+**2027 is a prime number.** It is also a safe prime, a strong prime, a twin prime, and a prime-indexed prime. In addition, 2 is one of its primitive roots.
+
+This combination makes 2027 fairly notable. Among four-digit primes, it is relatively rare for a number to be both a twin prime and a safe prime while also having a small primitive root (namely 2).
+
+Interesting visualizations can be created that highlight various properties of the number. Simple arithmetic expressions that evaluate to 2027 are given at the end of the document.
+
+The computations in this document are done with the Raku package ["Math::NumberTheory"](https://raku.land/zef:antononcube/Math::NumberTheory), [AAp1]; the graphics plots are made with ["JavaScript::D3"](https://raku.land/zef:antononcube/JavaScript::D3), [AAp3], or ["Graph](https://raku.land/zef:antononcube/Graph), [AAp4].
+
+---
+
+## Setup
+
+Load packages:
+
+```raku
+use Math::NumberTheory;
+use Math::NumberTheory::Utilities;
+use Math::Matrix;
+
+use Data::Translators;
+use Data::Reshapers;
+use Data::TypeSystem;
+
+use Graph;
+use Graph::Classes;
+use JavaScript::D3;
+use Graphviz::DOT::Chessboard;
+```
+
+---
+
+## 2027 Is a Notable Prime
+
+First, 2027 is obviously prime — it can be represented as `2 * 1013 + 1` (and `1013` is prime, as discussed [here](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), [AA3]):
+
+```raku
+is-prime(2027)
+```
+
+
+`2027` is also a [Gaussian prime](https://en.wikipedia.org/wiki/Gaussian_integer#Gaussian_primes) (but the integer `1013` is not):
+
+```raku
+[2027, 1013] ==> is-prime(:gaussian-integers)
+```
+
+
+A [**safe prime**](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes) $p$ is a number which can be represented as $p = 2 q + 1$, where $q$ is also a prime -- those $q$'s are called **Sophie Germain primes**.  
+
+As shown above `2027` is a safe prime.
+
+Moreover, `2027` is a prime-indexed prime -- $2027$ is the $307$-th prime, and the index $307$ is also prime:
+
+```raku
+(&prime, &is-prime)».(307)
+```
+
+Not many 4-digit prime numbers have all these properties:
+
+```raku
+my @notable-primes = 
+(168 ..^ 1230).grep({
+    my $p = prime($_);
+    is-prime($p) &&           # Prime number
+    is-prime($p + 2) &&       # Twin prime
+    is-prime(($p - 1) / 2) && # Safe prime
+    (prime($_ - 1) + prime($_ + 1)) / 2 < $p # Strong prime
+})».&prime();
+
+say (:@notable-primes);
+say "4-digit primes count: {1230 - 168}, notable primes count: {@notable-primes.elems}, fraction: {@notable-primes.elems / (1230 - 168)}"
+```
+
+Being prime means the multiplicative group modulo `2027` has primitive roots. A primitive root exists for an integer $n$ if and only if $n$ is $1$, $2$, $4$, $p^k$, or $2 p^k$, where $p$ is an odd prime and $k > 0$.
+
+Let us compare the properties of $2027$ with those of the [feature-rich 2025](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/) 
+and the just [happy 2026](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/).
+(In the next section.)
+
+---
+
+## Comparison with 2025 and 2026
+
+Here is a side-by-side comparison of key number theory properties for `2025`, `2026`, and `2027`.
+
+| Property                  | 2025                                      | 2026                                      | 2027       |
+|---------------------------|-------------------------------------------|-------------------------------------------|------------|
+| **Prime or Composite**    | Composite                                | Composite                                | Prime |
+| **Prime Factorization**   | 3⁴ × 5² (81 × 25)                        | 2 × 1013                                 | 2 * 1013 + 1 (safe prime) |
+| **Number of Divisors**    | 15 (highly composite for its size)       | 4 (1, 2, 1013, 2026)                     | 2 (1, 2027) |
+| **Perfect Square**        | Yes (45² = 2025)                         | No                                       | No |
+| **Sum of Cubes**          | Yes (1³ + 2³ + ... + 9³ = (1 + ... + 9)² = 2025)          | No                      | No |
+| **Happy Number**          | No (process leads to cycle including 4)  | Yes (repeated squared digit sums reach 1) | No |
+| **Harshad Number**        | Yes (divisible by 9)                      | No (not divisible by 10)                 | No (not divisible by 11) |
+| **Primitive Roots**       | No                                       | Yes                                      | Yes |
+| **Other Notable Traits**  | - (20 + 25)² = 2025<br>- Sum of first 45 odd numbers<br>- Deficient number<br>- Many pattern-based representations | - Even number<br>- Deficient number<br>- Few special patterns | - Prime indexed<br> - Safe<br> - Strong<br> - Twin prime |
+| **Overall "Interest" Level** | Highly interesting -- for squares, cubes, and patterns | Relatively uninteresting -- basic semiprime with no standout properties | 👆Reinforces blog's angle. |
+
+To summarize:
+
+- **2025** stands out as a mathematically rich number, often highlighted in puzzles and articles for its perfect square status and connections to sums of cubes and odd numbers.  
+- **2026** has fewer flashy properties -- it's a straightforward even semiprime -- but it qualifies as a *happy number* and it has a primitive root.
+- **2027**, in contrast, is prime, with lots of properties that make it a *notable prime*. 
+
+Here is a computationally generated comparison table of most of the properties found in the table above:
+
+```raku, results=asis
+my &divisors-count = { divisors($_).elems };
+my &is-twin-prime = { is-prime($_) && is-prime($_ + 2) };
+<is-prime is-composite divisors-count prime-omega euler-phi is-square-free is-happy-number is-harshad-number is-deficient-number primitive-root is-twin-prime>.map({ %(sub => $_, '2025' => ::("&$_")(2025), '2026' => ::("&$_")(2026), '2027' => ::("&$_")(2027) ) })
+==> to-html(field-names => ['sub', '2025', '2026', '2027'], align => 'left')
+```
+
+---
+
+## Expansions
+
+
+### Phi Number System
+
+Digits of 2027 represented in the [Phi number system](https://mathworld.wolfram.com/PhiNumberSystem.html):
+
+```raku
+my @res = phi-number-system(2027)
+```
+
+Verification:
+
+```raku
+@res.map({ ϕ ** $_ }).sum.round(10e-11);
+```
+
+An interesting "upgrade" of the Phi-number-system representation is to use the determinant of a `7x7` matrix of Phi-powers:
+
+```raku, results=asis
+my $mat = [[0, 3, -3, 1, 1, -3, 0], [-1, -1, 0, 1, -3, 3, 1], [-2, -2, 0, -1, 1, 1, 3], 
+[-3, -1, 1, 4, 0, 1, -1], [-3, -2, 0, -1, 1, 3, -2], [-2, 2, 1, -2, 2, 1, -3], [2, 1, -2, -1, -1, -3, -5]];
+
+$mat.deepmap({ "ϕ<sup>{$_}</sup>" })».Array.Array 
+==> to-dataset()
+==> rename-columns(map => (^$mat.elems).map({ $_ => $_ + 1 }).Hash».Str )
+==> to-html(field-names => (1 ... $mat.elems)».Str, :!escape)
+```
+
+```raku
+my $mat2 = $mat.deepmap({ $golden-ratio ** $_ });
+my $m = Math::Matrix.new($mat2);
+$m.det.Rat
+```
+
+
+### Other expansions
+
+[Zeckendorf expansion](https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem) (using Fibonacci numbers):
+
+```raku
+my @res = number-expansion(2027, 'Zeckendorf')
+```
+
+Derive the number from its expansion:
+
+```raku
+from-number-expansion(@res, 'Zeckendorf')
+```
+
+Explicit reconstruction with `fibonacci`:
+
+```raku
+fibonacci((2...(@res.elems+1))) <<*>> @res.reverse
+==> sum()
+```
+
+----
+
+## Triangular Numbers
+
+There is a theorem by Gauss stating that any integer can be represented as a sum of at most three triangular numbers. Instead of programming such an integer decomposition representation in Raku, we can simply use [Wolfram|Alpha](https://www.wolframalpha.com), [AA1, AA3], or [`wolframscript`](https://www.wolfram.com/wolframscript/) to find an "interesting" solution:
+
+```shell
+wolframscript -code 'FindInstance[{2027 == PolygonalNumber[i] + PolygonalNumber[j] + PolygonalNumber[k], i > 10, j > 10, k > 10}, {i, j, k}, Integers]'
+```
+
+
+Here, we verify the result using Raku:
+
+```raku
+say "Triangular numbers : ", <13 43 44>.&polygonal-number(:3sides);
+say "Sum : ", <13 43 44>.&polygonal-number(:3sides).sum;
+```
+
+
+---
+
+## Chord Diagrams
+
+Here is the number of primitive roots of the [multiplication group modulo](https://mathworld.wolfram.com/ModuloMultiplicationGroup.html) 2027:
+
+```raku
+primitive-root-list(2027).elems
+```
+
+Here are chord plots [AA2, AAp1, AAp2, AAv1] corresponding to a few selected primitive roots:
+
+```raku, eval=FALSE
+#% js
+my $n = 2027;
+<2 312 338 1015 1354 1161>.map( -> $p {
+    my &f = -> $x { power-mod($p, $x, $n) => power-mod($p, $x + 1, $n) };
+    
+    my @segments = circular-chords-tracing($n, with => &f, :d);
+    
+    @segments .= map({ $_<group> = $_<group>.Str; $_ });
+    
+    js-d3-list-line-plot(
+        @segments,
+        stroke-width => 0.1,
+        background => '#1F1F1F',
+        :300width, :300height,
+        :!axes,
+        :!legends,
+        :10margins,
+        color-scheme => 'Ivory',
+        #:$title-color, title => $p
+        )
+}).join("\n")
+```
+
+![](./Diagrams/2027-is-prime-year/04-chord-trail-plots.png)
+
+---
+
+## Zeckendorf representations matrix
+
+Let us use [Zeckendorf's representation](https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem) of the integers from 1 to to 2027 and make a corresponding matrix plot.
+
+```raku
+my @ns = 1 .. 2027;
+my @repr01 = @ns.map({ number-expansion($_, 'Zeckendorf') });
+my @fibs = fibonacci((2...(@repr01».elems.max+1)));
+my @repr = @repr01.map({ ($_.reverse Z @fibs.head($_.elems)).grep(*.head)».tail });
+my @edges = @repr.map({ $_.sum.Str X=> $_».Str.Array }).flat;
+say deduce-type(@repr);
+say deduce-type(@fibs);
+```
+
+
+```raku, eval=FALSE
+#% js
+my @mat = @repr01.map({ [|(0 xx (@fibs.elems - $_.elems)), |$_] });
+say dimensions(@mat);
+js-d3-matrix-plot(@mat.&transpose, width => 1200, height => 350, :!grid-lines, :!tooltip, color-palette => 'Reds')
+```
+
+![](./Diagrams/2027-is-prime-year/05-Zeckendorf-representation-matrix.png)
+
+**Remark:** The plot above manifests a (common) optical illusion -- see the ["café wall illusion"](https://www.illusionsindex.org/i/cafe-wall-illusion).
+
+----
+
+## Known sequence membership
+
+The number `2027` appears in [702 results of the search "2027"](https://oeis.org/search?q=2027&fmt=data) in [«The On-line Encyclopedia of Integer Sequences»](https://oeis.org/). Here is the first result (from 2026-11-25): [A235395](https://oeis.org/A235395), "
+Primes whose decimal representation is a valid number in base 9 and interpreted as such is again a prime." Below, we display the prime numbers in A235395 in red, the prime numbers in green, anything else in white using Ulam's spiral:
+
+```raku, results=asis
+my $n = 13;
+my @base9-primes = (1 .. $n²).grep({ is-prime($_) && is-prime($_.base(9).Int) });
+my @other-primes = (1 .. $n²).grep({ is-prime($_) && !is-prime($_.base(9).Int) });
+spiral-lattice($n, :dataset)
+==> to-html(field-names => (^$n)».Str)
+==> html-table-highlight(highlight => @base9-primes, color => 'Red', font-weight => 'bold')
+==> html-table-highlight(highlight => @other-primes, color => 'Green', font-weight => 'bold')
+==> html-table-highlight(highlight => (1 .. $n²), color => 'DarkGray')
+```
+
+Here is a visualization of the same groups of numbers for a larger span of integers -- 2027 is marked with the brightest square:
+
+```raku, eval=FALSE
+#% js
+my @mat = spiral-lattice(91).deepmap({ 
+    given $_ {
+        when 2027 { 12 }
+        when is-prime($_) && is-prime($_.base(9).Int) { 8 }
+        when is-prime($_) { 4 }
+        default { 0 }
+    }
+ });
+
+js-d3-matrix-plot(@mat, width => 500, height => 500, :!grid-lines, :!tooltip, color-palette => 'Magma')
+```
+
+![](./Diagrams/2027-is-prime-year/06-Ulam-spiral-table.png)
+
+---
+
+## Little suns graphs
+
+This section builds a squaring power graph modulo the safe prime 2027 (2 × 1013 + 1), connecting each number `x` to `x ** 2 mod 2027`. Because 2027 is a safe prime, the graph has disconnected components called "little suns" -- directed cycles with single-node "rays" pointing into each cycle vertex. For `n = 2027`, are obtained `11` identical little suns (each a `92`-node cycle with `92` rays), plus two trivial components that always appear: an isolated self-loop at `0`, and a self-loop at `1` with a single ray from `2026 (-1)`. For more theoretical details see ["Sophie Germain little suns"](https://dml.cz/handle/10338.dmlcz/129574), [MK1].
+
+Make the graph (using the package ["Graph"](https://raku.land/zef:antononcube/Graph), [AAp4]):
+
+```raku
+my $n = 2027;
+my @edges = |(0 .. $n - 1).map({ [$_,  ($_ ** 2) % $n] })».Str;
+my $g = Graph.new(@edges):directed
+```
+
+Alternatively, make the graph using `Graph::Relation` class (which takes longer to compute because of the inherent quadratic computation complexity for deriving the relations):
+
+```raku
+my $g2 = Graph::Relation.new({$^a == ($^b ** 2 mod $n) }, (0 ... $n-1))
+```
+
+Plot the graph (using the [Graphviz engine _neato_](https://graphviz.org/docs/layouts/neato/)):
+
+```raku, eval=FALSE
+$g.dot(
+    engine => 'neato', 
+    graph-size => 12, 
+    vertex-shape => 'circle', vertex-height => 0.3, vertex-width => 0.3,
+    :5vertex-font-size,
+    arrowsize => 0.2,
+    edge-color => 'Ivory',
+    edge-width => 6,
+    splines => 'line',
+    graph-size => 8,
+):svg
+```
+
+![](./Diagrams/2027-is-prime-year/08-little-suns-graph.png)
+
+Here is a plot of one of the "little suns":
+
+```raku, eval=FALSE
+#%  js
+my $sun = $g.subgraph($g.weakly-connected-components.head);
+$sun.edges ==> 
+js-d3-graph-plot(
+    title => "Little sun component with {$sun.vertex-count} vertices",
+    title-color => 'Gray',
+    background => 'none',
+    :500width,
+    :500height,
+    vertex-label-color => 'none',
+    vertex-size => 4,
+    vertex-color => 'SteelBlue',
+    force => {charge => {strength => -30}, collision => {radius => 2, iterations => 1}, link => {distance => 1}}
+)
+```
+
+![](./Diagrams/2027-is-prime-year/09-little-suns-largest-component-graph.png)
+
+----
+
+## Ways to compute 2027
+
+Here are a few ways to compute 2027:
+
+```raku
+sub postfix:<!>(UInt:D $n) { [*] 1..$n }
+
+[ 
+    1 * 2! * 3 / 4! * 5! * 67 + 8 + 9,
+    12 * 3! * 4! + 5 * 6 * 7 + 89,
+    1**2**3 /4 * 5! * 67 + 8 + 9,
+    1 * 2! * 3 / 4! * 5! * 67 + 8 + 9,
+    1 + 2**3! + 45*6*7 + 8 * 9,
+    1 + 2 * (3 - 4 + 5! * 67 / 8 + 9),
+    -1 + 2 * (3! * 45 + 6! + 7 + 8 + 9),
+    98 + 76 +5 + 43 ** 2-1,
+    98 * 7 + 6! + 5**4 - 3! + 2! * 1,
+    2 ** 11 - 21,
+    2 + 9**3 + 6**4 
+]
+```
+
+**Remark:** See the brute force search script [here](https://github.com/antononcube/RakuForPrediction-blog/blob/main/Raku/Brute-force-expressions-search-by-result-value.raku).
+
+**Remark:** The brute force search results would have been "impossible" to find without [Raku++](https://raku.online), [AS1]. The results above were obtained with ≈3 hours Raku++ computations on a ≈4 year old laptop. Currently, Raku++ is ≈15 times faster than Rakudo and ≈6.5 times faster than [Mutsu](https://tokuhirom.github.io/mutsu/index.html?lang=en). 
+
+Here is a continued fraction based representation:
+
+```raku
+from-continued-fraction((45, ([45, 90] xx 120)).flat)
+andthen $_ ** 2
+andthen .Rat
+```
+
+---
+
+## Additional Comments
+
+This section has a few additional (leftover) comments.
+
+- This is the third Raku blog post with numeric properties of the new year; here are the other two:
+
+    - ["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), [AA1]
+    - ["Day 22 – Numerically 2026 Is Unremarkable Yet Happy"](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), [AA3]
+
+- One of my goals is to make Raku ***extremely good*** for researching Number theory phenomena. So, here are a the most significant [enhancements of "Math::NumberTheory"](https://github.com/antononcube/Raku-Math-NumberTheory/blob/main/Changes) in 2026:
+    - Continued fractions
+    - Number expansions and representations
+    - Extended GCD, Frobenius solve and number
+    - Powers representations
+
+- There is a dedicated [Raku AI-agent skill](https://github.com/antononcube/Raku-Agent-Skills/tree/main/skills/raku-number-theory-computations) for using "Math::NumberTheory", [AAr1, AA4].
+
+"Math::NumberTheory" provides a Command Line Interface (CLI) script -- here is an example for representing 2027 as a sum of three cubes:
+
+```shell
+number-theory powers representations 2027 3 3
+```
+
+
+---
+
+## References
+
+### Articles, blog posts
+
+[AS1] Andrew Shitov, ["Day 6 — Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/),
+(2026), 
+[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+
+[AA1] Anton Antonov, 
+["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), 
+(2025), 
+[RakuForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+
+[AA3] Anton Antonov, 
+["Primitive roots generation trails"](https://mathematicaforprediction.wordpress.com/2025/04/08/primitive-roots-generation-trails/), 
+(2025), 
+[MathematicaForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+
+[AA3] Anton Antonov, 
+["Day 22 – Numerically 2026 Is Unremarkable Yet Happy"](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), 
+(2025), 
+[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+
+[AA4] Anton Antonov, 
+["Day 4 – Raku AI-agent Skills"](https://raku-advent.blog/2026/12/04/day-4-raku-ai-agent-skills/), 
+(2026), 
+[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+
+[MK1] Michal Křížek, Lawrence Somer,
+["Sophie Germain little suns"](https://dml.cz/handle/10338.dmlcz/129574). (English). Mathematica Slovaca, vol. 54 (2004), issue 5, pp. 433-442.
+
+### Notebooks
+
+[AAn1] Anton Antonov, 
+["Primitive roots generation trails"](https://community.wolfram.com/groups/-/m/t/3442027), 
+(2025), 
+[Wolfram Community](https://community.wolfram.com).
+STAFFPICKS, April 9, 2025​.
+
+[AAn2] Anton Antonov,
+["Numerically 2026 is unremarkable yet happy: semiprime with primitive roots"](https://community.wolfram.com/groups/-/m/t/3594686), (2025)
+[Wolfram Community](https://community.wolfram.com).
+STAFFPICKS, December 22, 2025​.
+
+
+[EPn1] Ed Pegg, [“Happy 2025 =1³+2³+3³+4³+5³+6³+7³+8³+9³!”](https://community.wolfram.com/groups/-/m/t/3347182), [​Wolfram Community](https://community.wolfram.com), STAFFPICKS, December 30, 2024​.
+
+### Packages, paclets
+
+[AAp1] Anton Antonov,
+[Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory),
+(2025),
+[GitHub/antononcube](https://github.com/antononcube).
+
+[AAp2] Anton Antonov,
+[NumberTheoryUtilities, Wolfram Language paclet](https://resources.wolframcloud.com/PacletRepository/resources/AntonAntonov/NumberTheoryUtilities/),
+(2025),
+[Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository).
+
+[AAp3] Anton Antonov,
+[JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3),
+(2021-2025),
+[GitHub/antononcube](https://github.com/antononcube).
+
+[AAp4] Anton Antonov,
+[Graph, Raku package](https://github.com/antononcube/Raku-Graph),
+(2024-2025),
+[GitHub/antononcube](https://github.com/antononcube).
+
+### Videos
+
+[AAv1] Anton Antonov,
+[Number theory neat examples in Raku (Set 3)](https://www.youtube.com/watch?v=6uCIoonlybk),
+(2025),
+[YouTube/@AAA4prediction](https://www.youtube.com/@AAA4prediction).
