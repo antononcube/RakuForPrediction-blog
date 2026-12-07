@@ -1,4 +1,4 @@
-# 2027 Is Prime Year
+# 2027 Is Prime Year!
 
 Anton Antonov  
 [RakuForPrediction at WordPress](https://rakuforprediction.wordpress.com)  
@@ -394,7 +394,7 @@ sub postfix:<!>(UInt:D $n) { [*] 1..$n }
 
 **Remark:** See the brute force search script [here](https://github.com/antononcube/RakuForPrediction-blog/blob/main/Raku/Brute-force-expressions-search-by-result-value.raku).
 
-**Remark:** The brute force search results would have been "impossible" to find without [Raku++](https://raku.online), [AS1]. The results above were obtained with ≈3 hours Raku++ computations on a ≈4 year old laptop. Currently, Raku++ is ≈15 times faster than Rakudo and ≈6.5 times faster than [Mutsu](https://tokuhirom.github.io/mutsu/index.html?lang=en). 
+**Remark:** The brute force search results would have been "impossible" to find without [Raku++](https://raku.online), [AS1]. The results above were obtained with ≈3 hours Raku++ computations on a ≈4 year old laptop. Currently, Raku++ is ≈15 times faster than Rakudo and ≈6.5 times faster than [Mutsu](https://tokuhirom.github.io/mutsu/index.html?lang=en). (With the brute force script.)
 
 Here is a continued fraction based representation:
 
