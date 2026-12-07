@@ -237,7 +237,7 @@ my $n = 2027;
 }).join("\n")
 ```
 
-![](./Diagrams/2027-is-prime-year/04-chord-trail-plots.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/04-chord-trail-plots.png)
 
 ---
 
@@ -263,7 +263,7 @@ say dimensions(@mat);
 js-d3-matrix-plot(@mat.&transpose, width => 1200, height => 350, :!grid-lines, :!tooltip, color-palette => 'Reds')
 ```
 
-![](./Diagrams/2027-is-prime-year/05-Zeckendorf-representation-matrix.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/05-Zeckendorf-representation-matrix.png)
 
 **Remark:** The plot above manifests a (common) optical illusion -- see the ["café wall illusion"](https://www.illusionsindex.org/i/cafe-wall-illusion).
 
@@ -271,10 +271,13 @@ js-d3-matrix-plot(@mat.&transpose, width => 1200, height => 350, :!grid-lines, :
 
 ## Known sequence membership
 
-The number `2027` appears in [702 results of the search "2027"](https://oeis.org/search?q=2027&fmt=data) in [«The On-line Encyclopedia of Integer Sequences»](https://oeis.org/). Here is the first result (from 2026-11-25): [A235395](https://oeis.org/A235395), "
-Primes whose decimal representation is a valid number in base 9 and interpreted as such is again a prime." Below, we display the prime numbers in A235395 in red, the prime numbers in green, anything else in white using Ulam's spiral:
+The number `2027` appears in [702 results of the search "2027"](https://oeis.org/search?q=2027&fmt=data) in [«The On-line Encyclopedia of Integer Sequences»](https://oeis.org/). Here is the first result (from 2026-11-25) [A235395](https://oeis.org/A235395), characterized as:
 
-```raku, results=asis
+> Primes whose decimal representation is a valid number in base 9 and interpreted as such is again a prime.
+
+Below, we display the prime numbers in A235395 in red, the prime numbers in green, anything else in white using Ulam's spiral:
+
+```raku, results=asis, eval=FALSE
 my $n = 13;
 my @base9-primes = (1 .. $n²).grep({ is-prime($_) && is-prime($_.base(9).Int) });
 my @other-primes = (1 .. $n²).grep({ is-prime($_) && !is-prime($_.base(9).Int) });
@@ -284,6 +287,8 @@ spiral-lattice($n, :dataset)
 ==> html-table-highlight(highlight => @other-primes, color => 'Green', font-weight => 'bold')
 ==> html-table-highlight(highlight => (1 .. $n²), color => 'DarkGray')
 ```
+
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/06-Ulam-spiral-table.png)
 
 Here is a visualization of the same groups of numbers for a larger span of integers -- 2027 is marked with the brightest square:
 
@@ -301,7 +306,8 @@ my @mat = spiral-lattice(91).deepmap({
 js-d3-matrix-plot(@mat, width => 500, height => 500, :!grid-lines, :!tooltip, color-palette => 'Magma')
 ```
 
-![](./Diagrams/2027-is-prime-year/06-Ulam-spiral-table.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/07-Ulam-spiral-plot.png)
+
 
 ---
 
@@ -339,7 +345,7 @@ $g.dot(
 ):svg
 ```
 
-![](./Diagrams/2027-is-prime-year/08-little-suns-graph.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/08-little-suns-graph.png)
 
 Here is a plot of one of the "little suns":
 
@@ -360,7 +366,7 @@ js-d3-graph-plot(
 )
 ```
 
-![](./Diagrams/2027-is-prime-year/09-little-suns-largest-component-graph.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/09-little-suns-largest-component-graph.png)
 
 ----
 

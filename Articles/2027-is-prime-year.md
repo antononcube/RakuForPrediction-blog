@@ -285,7 +285,7 @@ my $n = 2027;
 }).join("\n")
 ```
 
-![](./Diagrams/2027-is-prime-year/04-chord-trail-plots.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/04-chord-trail-plots.png)
 
 ---
 
@@ -315,7 +315,7 @@ say dimensions(@mat);
 js-d3-matrix-plot(@mat.&transpose, width => 1200, height => 350, :!grid-lines, :!tooltip, color-palette => 'Reds')
 ```
 
-![](./Diagrams/2027-is-prime-year/05-Zeckendorf-representation-matrix.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/05-Zeckendorf-representation-matrix.png)
 
 **Remark:** The plot above manifests a (common) optical illusion -- see the ["café wall illusion"](https://www.illusionsindex.org/i/cafe-wall-illusion).
 
@@ -323,10 +323,13 @@ js-d3-matrix-plot(@mat.&transpose, width => 1200, height => 350, :!grid-lines, :
 
 ## Known sequence membership
 
-The number `2027` appears in [702 results of the search "2027"](https://oeis.org/search?q=2027&fmt=data) in [«The On-line Encyclopedia of Integer Sequences»](https://oeis.org/). Here is the first result (from 2026-11-25): [A235395](https://oeis.org/A235395), "
-Primes whose decimal representation is a valid number in base 9 and interpreted as such is again a prime." Below, we display the prime numbers in A235395 in red, the prime numbers in green, anything else in white using Ulam's spiral:
+The number `2027` appears in [702 results of the search "2027"](https://oeis.org/search?q=2027&fmt=data) in [«The On-line Encyclopedia of Integer Sequences»](https://oeis.org/). Here is the first result (from 2026-11-25) [A235395](https://oeis.org/A235395), characterized as:
 
-```raku, results=asis
+> Primes whose decimal representation is a valid number in base 9 and interpreted as such is again a prime.
+
+Below, we display the prime numbers in A235395 in red, the prime numbers in green, anything else in white using Ulam's spiral:
+
+```raku, results=asis, eval=FALSE
 my $n = 13;
 my @base9-primes = (1 .. $n²).grep({ is-prime($_) && is-prime($_.base(9).Int) });
 my @other-primes = (1 .. $n²).grep({ is-prime($_) && !is-prime($_.base(9).Int) });
@@ -336,8 +339,8 @@ spiral-lattice($n, :dataset)
 ==> html-table-highlight(highlight => @other-primes, color => 'Green', font-weight => 'bold')
 ==> html-table-highlight(highlight => (1 .. $n²), color => 'DarkGray')
 ```
-<table border="1"><thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><td><span style="color: DarkGray; font-weight:normal">145</span></td><td><span style="color: DarkGray; font-weight:normal">144</span></td><td><span style="color: DarkGray; font-weight:normal">143</span></td><td><span style="color: DarkGray; font-weight:normal">142</span></td><td><span style="color: DarkGray; font-weight:normal">141</span></td><td><span style="color: DarkGray; font-weight:normal">140</span></td><td><span style="color: Green; font-weight:bold">139</span></td><td><span style="color: DarkGray; font-weight:normal">138</span></td><td><span style="color: Green; font-weight:bold">137</span></td><td><span style="color: DarkGray; font-weight:normal">136</span></td><td><span style="color: DarkGray; font-weight:normal">135</span></td><td><span style="color: DarkGray; font-weight:normal">134</span></td><td><span style="color: DarkGray; font-weight:normal">133</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">146</span></td><td><span style="color: Green; font-weight:bold">101</span></td><td><span style="color: DarkGray; font-weight:normal">100</span></td><td><span style="color: DarkGray; font-weight:normal">99</span></td><td><span style="color: DarkGray; font-weight:normal">98</span></td><td><span style="color: Green; font-weight:bold">97</span></td><td><span style="color: DarkGray; font-weight:normal">96</span></td><td><span style="color: DarkGray; font-weight:normal">95</span></td><td><span style="color: DarkGray; font-weight:normal">94</span></td><td><span style="color: DarkGray; font-weight:normal">93</span></td><td><span style="color: DarkGray; font-weight:normal">92</span></td><td><span style="color: DarkGray; font-weight:normal">91</span></td><td><span style="color: DarkGray; font-weight:normal">132</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">147</span></td><td><span style="color: DarkGray; font-weight:normal">102</span></td><td><span style="color: DarkGray; font-weight:normal">65</span></td><td><span style="color: DarkGray; font-weight:normal">64</span></td><td><span style="color: DarkGray; font-weight:normal">63</span></td><td><span style="color: DarkGray; font-weight:normal">62</span></td><td><span style="color: Red; font-weight:bold">61</span></td><td><span style="color: DarkGray; font-weight:normal">60</span></td><td><span style="color: Green; font-weight:bold">59</span></td><td><span style="color: DarkGray; font-weight:normal">58</span></td><td><span style="color: DarkGray; font-weight:normal">57</span></td><td><span style="color: DarkGray; font-weight:normal">90</span></td><td><span style="color: Green; font-weight:bold">131</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">148</span></td><td><span style="color: Green; font-weight:bold">103</span></td><td><span style="color: DarkGray; font-weight:normal">66</span></td><td><span style="color: Red; font-weight:bold">37</span></td><td><span style="color: DarkGray; font-weight:normal">36</span></td><td><span style="color: DarkGray; font-weight:normal">35</span></td><td><span style="color: DarkGray; font-weight:normal">34</span></td><td><span style="color: DarkGray; font-weight:normal">33</span></td><td><span style="color: DarkGray; font-weight:normal">32</span></td><td><span style="color: Green; font-weight:bold">31</span></td><td><span style="color: DarkGray; font-weight:normal">56</span></td><td><span style="color: Green; font-weight:bold">89</span></td><td><span style="color: DarkGray; font-weight:normal">130</span></td></tr><tr><td><span style="color: Green; font-weight:bold">149</span></td><td><span style="color: DarkGray; font-weight:normal">104</span></td><td><span style="color: Green; font-weight:bold">67</span></td><td><span style="color: DarkGray; font-weight:normal">38</span></td><td><span style="color: Green; font-weight:bold">17</span></td><td><span style="color: DarkGray; font-weight:normal">16</span></td><td><span style="color: DarkGray; font-weight:normal">15</span></td><td><span style="color: DarkGray; font-weight:normal">14</span></td><td><span style="color: Green; font-weight:bold">13</span></td><td><span style="color: DarkGray; font-weight:normal">30</span></td><td><span style="color: DarkGray; font-weight:normal">55</span></td><td><span style="color: DarkGray; font-weight:normal">88</span></td><td><span style="color: DarkGray; font-weight:normal">129</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">150</span></td><td><span style="color: DarkGray; font-weight:normal">105</span></td><td><span style="color: DarkGray; font-weight:normal">68</span></td><td><span style="color: DarkGray; font-weight:normal">39</span></td><td><span style="color: DarkGray; font-weight:normal">18</span></td><td><span style="color: Red; font-weight:bold">5</span></td><td><span style="color: DarkGray; font-weight:normal">4</span></td><td><span style="color: Red; font-weight:bold">3</span></td><td><span style="color: DarkGray; font-weight:normal">12</span></td><td><span style="color: Green; font-weight:bold">29</span></td><td><span style="color: DarkGray; font-weight:normal">54</span></td><td><span style="color: DarkGray; font-weight:normal">87</span></td><td><span style="color: DarkGray; font-weight:normal">128</span></td></tr><tr><td><span style="color: Green; font-weight:bold">151</span></td><td><span style="color: DarkGray; font-weight:normal">106</span></td><td><span style="color: DarkGray; font-weight:normal">69</span></td><td><span style="color: DarkGray; font-weight:normal">40</span></td><td><span style="color: Green; font-weight:bold">19</span></td><td><span style="color: DarkGray; font-weight:normal">6</span></td><td><span style="color: DarkGray; font-weight:normal">1</span></td><td><span style="color: Red; font-weight:bold">2</span></td><td><span style="color: Green; font-weight:bold">11</span></td><td><span style="color: DarkGray; font-weight:normal">28</span></td><td><span style="color: Green; font-weight:bold">53</span></td><td><span style="color: DarkGray; font-weight:normal">86</span></td><td><span style="color: Red; font-weight:bold">127</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">152</span></td><td><span style="color: Green; font-weight:bold">107</span></td><td><span style="color: DarkGray; font-weight:normal">70</span></td><td><span style="color: Green; font-weight:bold">41</span></td><td><span style="color: DarkGray; font-weight:normal">20</span></td><td><span style="color: Red; font-weight:bold">7</span></td><td><span style="color: DarkGray; font-weight:normal">8</span></td><td><span style="color: DarkGray; font-weight:normal">9</span></td><td><span style="color: DarkGray; font-weight:normal">10</span></td><td><span style="color: DarkGray; font-weight:normal">27</span></td><td><span style="color: DarkGray; font-weight:normal">52</span></td><td><span style="color: DarkGray; font-weight:normal">85</span></td><td><span style="color: DarkGray; font-weight:normal">126</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">153</span></td><td><span style="color: DarkGray; font-weight:normal">108</span></td><td><span style="color: Green; font-weight:bold">71</span></td><td><span style="color: DarkGray; font-weight:normal">42</span></td><td><span style="color: DarkGray; font-weight:normal">21</span></td><td><span style="color: DarkGray; font-weight:normal">22</span></td><td><span style="color: Green; font-weight:bold">23</span></td><td><span style="color: DarkGray; font-weight:normal">24</span></td><td><span style="color: DarkGray; font-weight:normal">25</span></td><td><span style="color: DarkGray; font-weight:normal">26</span></td><td><span style="color: DarkGray; font-weight:normal">51</span></td><td><span style="color: DarkGray; font-weight:normal">84</span></td><td><span style="color: DarkGray; font-weight:normal">125</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">154</span></td><td><span style="color: Red; font-weight:bold">109</span></td><td><span style="color: DarkGray; font-weight:normal">72</span></td><td><span style="color: Red; font-weight:bold">43</span></td><td><span style="color: DarkGray; font-weight:normal">44</span></td><td><span style="color: DarkGray; font-weight:normal">45</span></td><td><span style="color: DarkGray; font-weight:normal">46</span></td><td><span style="color: Green; font-weight:bold">47</span></td><td><span style="color: DarkGray; font-weight:normal">48</span></td><td><span style="color: DarkGray; font-weight:normal">49</span></td><td><span style="color: DarkGray; font-weight:normal">50</span></td><td><span style="color: Green; font-weight:bold">83</span></td><td><span style="color: DarkGray; font-weight:normal">124</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">155</span></td><td><span style="color: DarkGray; font-weight:normal">110</span></td><td><span style="color: Green; font-weight:bold">73</span></td><td><span style="color: DarkGray; font-weight:normal">74</span></td><td><span style="color: DarkGray; font-weight:normal">75</span></td><td><span style="color: DarkGray; font-weight:normal">76</span></td><td><span style="color: DarkGray; font-weight:normal">77</span></td><td><span style="color: DarkGray; font-weight:normal">78</span></td><td><span style="color: Green; font-weight:bold">79</span></td><td><span style="color: DarkGray; font-weight:normal">80</span></td><td><span style="color: DarkGray; font-weight:normal">81</span></td><td><span style="color: DarkGray; font-weight:normal">82</span></td><td><span style="color: DarkGray; font-weight:normal">123</span></td></tr><tr><td><span style="color: DarkGray; font-weight:normal">156</span></td><td><span style="color: DarkGray; font-weight:normal">111</span></td><td><span style="color: DarkGray; font-weight:normal">112</span></td><td><span style="color: Green; font-weight:bold">113</span></td><td><span style="color: DarkGray; font-weight:normal">114</span></td><td><span style="color: DarkGray; font-weight:normal">115</span></td><td><span style="color: DarkGray; font-weight:normal">116</span></td><td><span style="color: DarkGray; font-weight:normal">117</span></td><td><span style="color: DarkGray; font-weight:normal">118</span></td><td><span style="color: DarkGray; font-weight:normal">119</span></td><td><span style="color: DarkGray; font-weight:normal">120</span></td><td><span style="color: DarkGray; font-weight:normal">121</span></td><td><span style="color: DarkGray; font-weight:normal">122</span></td></tr><tr><td><span style="color: Green; font-weight:bold">157</span></td><td><span style="color: DarkGray; font-weight:normal">158</span></td><td><span style="color: DarkGray; font-weight:normal">159</span></td><td><span style="color: DarkGray; font-weight:normal">160</span></td><td><span style="color: DarkGray; font-weight:normal">161</span></td><td><span style="color: DarkGray; font-weight:normal">162</span></td><td><span style="color: Green; font-weight:bold">163</span></td><td><span style="color: DarkGray; font-weight:normal">164</span></td><td><span style="color: DarkGray; font-weight:normal">165</span></td><td><span style="color: DarkGray; font-weight:normal">166</span></td><td><span style="color: Green; font-weight:bold">167</span></td><td><span style="color: DarkGray; font-weight:normal">168</span></td><td><span style="color: DarkGray; font-weight:normal">169</span></td></tr></tbody></table>
 
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/06-Ulam-spiral-table.png)
 
 Here is a visualization of the same groups of numbers for a larger span of integers -- 2027 is marked with the brightest square:
 
@@ -355,7 +358,8 @@ my @mat = spiral-lattice(91).deepmap({
 js-d3-matrix-plot(@mat, width => 500, height => 500, :!grid-lines, :!tooltip, color-palette => 'Magma')
 ```
 
-![](./Diagrams/2027-is-prime-year/06-Ulam-spiral-table.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/07-Ulam-spiral-plot.png)
+
 
 ---
 
@@ -399,7 +403,7 @@ $g.dot(
 ):svg
 ```
 
-![](./Diagrams/2027-is-prime-year/08-little-suns-graph.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/08-little-suns-graph.png)
 
 Here is a plot of one of the "little suns":
 
@@ -420,7 +424,7 @@ js-d3-graph-plot(
 )
 ```
 
-![](./Diagrams/2027-is-prime-year/09-little-suns-largest-component-graph.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/refs/heads/main/Articles/Diagrams/2027-is-prime-year/09-little-suns-largest-component-graph.png)
 
 ----
 
@@ -499,21 +503,21 @@ number-theory powers representations 2027 3 3
 
 ### Articles, blog posts
 
-[AS1] Andrew Shitov, ["Day 6 — Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+[AS1] Andrew Shitov, ["Day 6 — Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog).
 
-[AA1] Anton Antonov, ["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), (2025), [RakuForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+[AA1] Anton Antonov, ["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), (2025), [RakuForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/).
 
-[AA3] Anton Antonov, ["Primitive roots generation trails"](https://mathematicaforprediction.wordpress.com/2025/04/08/primitive-roots-generation-trails/), (2025), [MathematicaForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+[AA3] Anton Antonov, ["Primitive roots generation trails"](https://mathematicaforprediction.wordpress.com/2025/04/08/primitive-roots-generation-trails/), (2025), [MathematicaForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/).
 
 [AA3] Anton Antonov, ["Day 22 – Numerically 2026 Is Unremarkable Yet Happy"](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), (2025), [Raku Advent Calendar at WordPress](https://raku-advent.blog).
 
-[AA4] Anton Antonov, ["Day 4 – Raku AI-agent Skills"](https://raku-advent.blog/2026/12/04/day-4-raku-ai-agent-skills/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+[AA4] Anton Antonov, ["Day 4 – Raku AI-agent Skills"](https://raku-advent.blog/2026/12/04/day-4-raku-ai-agent-skills/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog).
 
 [MK1] Michal Křížek, Lawrence Somer, ["Sophie Germain little suns"](https://dml.cz/handle/10338.dmlcz/129574). (English). Mathematica Slovaca, vol. 54 (2004), issue 5, pp. 433-442.
 
 ### Notebooks
 
-[AAn1] Anton Antonov, 
+[AAn1] Anton Antonov,
 ["Primitive roots generation trails"](https://community.wolfram.com/groups/-/m/t/3442027), (2025), [Wolfram Community](https://community.wolfram.com). STAFFPICKS, April 9, 2025.
 
 [AAn2] Anton Antonov, ["Numerically 2026 is unremarkable yet happy: semiprime with primitive roots"](https://community.wolfram.com/groups/-/m/t/3594686), (2025), [Wolfram Community](https://community.wolfram.com). STAFFPICKS, December 22, 2025.
