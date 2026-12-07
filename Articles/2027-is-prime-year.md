@@ -499,74 +499,38 @@ number-theory powers representations 2027 3 3
 
 ### Articles, blog posts
 
-[AS1] Andrew Shitov, ["Day 6 — Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/),
-(2026), 
-[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+[AS1] Andrew Shitov, ["Day 6 — Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog). 
 
-[AA1] Anton Antonov, 
-["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), 
-(2025), 
-[RakuForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+[AA1] Anton Antonov, ["Numeric properties of 2025"](https://rakuforprediction.wordpress.com/2025/01/03/numeric-properties-of-2025/), (2025), [RakuForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
 
-[AA3] Anton Antonov, 
-["Primitive roots generation trails"](https://mathematicaforprediction.wordpress.com/2025/04/08/primitive-roots-generation-trails/), 
-(2025), 
-[MathematicaForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
+[AA3] Anton Antonov, ["Primitive roots generation trails"](https://mathematicaforprediction.wordpress.com/2025/04/08/primitive-roots-generation-trails/), (2025), [MathematicaForPrediction at WordPress](https://mathematicaforprediction.wordpress.com/). 
 
-[AA3] Anton Antonov, 
-["Day 22 – Numerically 2026 Is Unremarkable Yet Happy"](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), 
-(2025), 
-[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+[AA3] Anton Antonov, ["Day 22 – Numerically 2026 Is Unremarkable Yet Happy"](https://raku-advent.blog/2025/12/22/day-22-numerically-2026-is-unremarkable-yet-happy/), (2025), [Raku Advent Calendar at WordPress](https://raku-advent.blog).
 
-[AA4] Anton Antonov, 
-["Day 4 – Raku AI-agent Skills"](https://raku-advent.blog/2026/12/04/day-4-raku-ai-agent-skills/), 
-(2026), 
-[Raku Advent Calendar at WordPress](https://raku-advent.blog). 
+[AA4] Anton Antonov, ["Day 4 – Raku AI-agent Skills"](https://raku-advent.blog/2026/12/04/day-4-raku-ai-agent-skills/), (2026), [Raku Advent Calendar at WordPress](https://raku-advent.blog). 
 
-[MK1] Michal Křížek, Lawrence Somer,
-["Sophie Germain little suns"](https://dml.cz/handle/10338.dmlcz/129574). (English). Mathematica Slovaca, vol. 54 (2004), issue 5, pp. 433-442.
+[MK1] Michal Křížek, Lawrence Somer, ["Sophie Germain little suns"](https://dml.cz/handle/10338.dmlcz/129574). (English). Mathematica Slovaca, vol. 54 (2004), issue 5, pp. 433-442.
 
 ### Notebooks
 
 [AAn1] Anton Antonov, 
-["Primitive roots generation trails"](https://community.wolfram.com/groups/-/m/t/3442027), 
-(2025), 
-[Wolfram Community](https://community.wolfram.com).
-STAFFPICKS, April 9, 2025​.
+["Primitive roots generation trails"](https://community.wolfram.com/groups/-/m/t/3442027), (2025), [Wolfram Community](https://community.wolfram.com). STAFFPICKS, April 9, 2025.
 
-[AAn2] Anton Antonov,
-["Numerically 2026 is unremarkable yet happy: semiprime with primitive roots"](https://community.wolfram.com/groups/-/m/t/3594686), (2025)
-[Wolfram Community](https://community.wolfram.com).
-STAFFPICKS, December 22, 2025​.
+[AAn2] Anton Antonov, ["Numerically 2026 is unremarkable yet happy: semiprime with primitive roots"](https://community.wolfram.com/groups/-/m/t/3594686), (2025), [Wolfram Community](https://community.wolfram.com). STAFFPICKS, December 22, 2025.
 
 
-[EPn1] Ed Pegg, [“Happy 2025 =1³+2³+3³+4³+5³+6³+7³+8³+9³!”](https://community.wolfram.com/groups/-/m/t/3347182), [​Wolfram Community](https://community.wolfram.com), STAFFPICKS, December 30, 2024​.
+[EPn1] Ed Pegg, [“Happy 2025 =1³+2³+3³+4³+5³+6³+7³+8³+9³!”](https://community.wolfram.com/groups/-/m/t/3347182), [Wolfram Community](https://community.wolfram.com), STAFFPICKS, December 30, 2024.
 
 ### Packages, paclets
 
-[AAp1] Anton Antonov,
-[Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory),
-(2025),
-[GitHub/antononcube](https://github.com/antononcube).
+[AAp1] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp2] Anton Antonov,
-[NumberTheoryUtilities, Wolfram Language paclet](https://resources.wolframcloud.com/PacletRepository/resources/AntonAntonov/NumberTheoryUtilities/),
-(2025),
-[Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository).
+[AAp2] Anton Antonov, [NumberTheoryUtilities, Wolfram Language paclet](https://resources.wolframcloud.com/PacletRepository/resources/AntonAntonov/NumberTheoryUtilities/), (2025), [Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository).
 
-[AAp3] Anton Antonov,
-[JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3),
-(2021-2025),
-[GitHub/antononcube](https://github.com/antononcube).
+[AAp3] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp4] Anton Antonov,
-[Graph, Raku package](https://github.com/antononcube/Raku-Graph),
-(2024-2025),
-[GitHub/antononcube](https://github.com/antononcube).
+[AAp4] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2025), [GitHub/antononcube](https://github.com/antononcube).
 
 ### Videos
 
-[AAv1] Anton Antonov,
-[Number theory neat examples in Raku (Set 3)](https://www.youtube.com/watch?v=6uCIoonlybk),
-(2025),
-[YouTube/@AAA4prediction](https://www.youtube.com/@AAA4prediction).
+[AAv1] Anton Antonov, [Number theory neat examples in Raku (Set 3)](https://www.youtube.com/watch?v=6uCIoonlybk),  (2025), [YouTube/@AAA4prediction](https://www.youtube.com/@AAA4prediction).
