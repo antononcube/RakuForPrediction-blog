@@ -527,13 +527,13 @@ number-theory powers representations 2027 3 3
 
 ### Packages, paclets
 
-[AAp1] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025), [GitHub/antononcube](https://github.com/antononcube).
+[AAp1] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
 
 [AAp2] Anton Antonov, [NumberTheoryUtilities, Wolfram Language paclet](https://resources.wolframcloud.com/PacletRepository/resources/AntonAntonov/NumberTheoryUtilities/), (2025), [Wolfram Language Paclet Repository](https://resources.wolframcloud.com/PacletRepository).
 
-[AAp3] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
+[AAp3] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp4] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2025), [GitHub/antononcube](https://github.com/antononcube).
+[AAp4] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
 
 ### Videos
 
