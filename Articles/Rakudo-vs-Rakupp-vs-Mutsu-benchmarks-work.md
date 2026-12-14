@@ -6,28 +6,28 @@ December 2026
 
 ## Introduction
 
-In this document is showcased a collection of benchmark scripts and its results of three different Raku implementations over grammar-, mathematical-, and machine learning applications. Those Raku implementations are [Rakudo](https://rakudo.org), [Rakupp](https://raku.online/install/), and [Mutsu](https://tokuhirom.github.io/mutsu/#install-section).
+In this document is showcased a collection of benchmark scripts and its results of three different Raku implementations over grammar-, mathematical-, and machine learning applications. Those Raku implementations are [Rakudo](https://rakudo.org), [Raku++](https://raku.online/install/), and [Mutsu](https://tokuhirom.github.io/mutsu/#install-section).
 
-The GitHub repository [Raku Applications Benchmarks](https://github.com/antononcube/Raku-Application-Benchmarks/) is composed and organized from the perspective of a ***research scientist*** *wanting* to use Raku for doing mathematics, data science, and machine learning. The repository has the benchmark scripts, driver shell scripts, benchmark results data, Jupyter notebooks for data statistics and related plots, and other additional documents and notebooks. 
+The GitHub repository [Raku Applications Benchmarks (RAB)](https://github.com/antononcube/Raku-Application-Benchmarks/) is composed and organized from the perspective of a ***research scientist*** *wanting* to use Raku for doing mathematics, data science, and machine learning. The repository has the benchmark scripts, driver shell scripts, benchmark results data, Jupyter notebooks for data statistics and related plots, and other additional documents and notebooks. 
 
-Most of the benchmark scripts used come for concrete Raku applications; some are just cool combinations of technologies.
+Most of RAB's benchmark scripts used come for concrete Raku applications; some are just cool combinations of technologies. Both Raku++ and Mutsu have regularly executed benchmarks, [AS1, TM1], but they are essentially large(r) collections of localized, per computation feature, benchmarks. (And that is both desirable and expected at these development stages.) The benchmarks of RAB, on the other hand, come from complex, composite computational workflows. 
 
 ### Applications
 
 1. Market basket analysis of transactions data
-2. Conversational agents for geographic route finding queries combining:
+2. Conversational agents for geographic route finding queries
   - Named Entity Recognition (NER) of geographical locations
   - Graph theory algorithms (for shortest paths in a route network)
   - Geographical data retrieval
 3. Recommender Systems (RS) for exploratory data analysis
   - RS can be seen as "first level regression" devices
   - RS can be used as classifiers
-4. Tries with frequencies for Machine Learning (ML) applications like:
+4. Tries with frequencies for Machine Learning (ML)
   - Bayesian classifiers
   - Sequence mining
   - Temporal chains of events simulations
   - Spelling correction suggestions
-5. Quantile regression for 
+5. Quantile regression
   - Analysis of time series
   - Powerful outlier detections methods
   - Time series simulation or extrapolation
@@ -48,8 +48,8 @@ Most of the benchmark scripts used come for concrete Raku applications; some are
 The document is structured as follows:
 
 1. TL;DR -- just stats and radar (polar?) graph
-2. Brief benchmark scripts descriptions
-3. Observations and comments
+2. Observations and comments
+3. Brief benchmark scripts descriptions
 
 ---
 
@@ -67,6 +67,27 @@ The radial-axis-plot is done with logarithm (`.log(10)`) of the time values:
 
 
 See the [***older benchmark results***](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Older-benchmark-stats.md)
+
+----
+
+## Observations and comments
+
+- The main benchmark driver script is run twice.
+- The benchmark statistics are saved for each day since 2020-12-10 (so far). 
+- Raku++ is the fastest on almost all benchmarks.
+- Mutsu evolves fairly dynamically and its stats change most significantly day-to-day.
+- The developers of Raku++ and Mutsu are aware of the RAB benchmark
+- The benchmark data format and statistics are not completely fixed yet.
+- A few more benchmarks were considered
+  - Latent Semantic Analysis
+  - Functional parsers
+  - Additional graphs benchmarking:
+    - Knight tour problem solution
+    - Finding shortest paths in random graphs
+- Using random data should be done with care 
+- Some of the scripts include data ingestion, but that inseparable part of machine learning and data science workflows.
+  - Hence, separate benchmarks for data ingestion are made.
+  - Known average data ingestion timings can subtracted from the overall timings when applicable.  
 
 ---
 
@@ -243,11 +264,6 @@ use Chemistry::Stoichiometry;
 # to measure the concentration of an oxidizing agent, a process known as iodometry.
 balance-chemical-equation('K2Cr2O7 + H2SO4 + KI = K2SO4 + Cr2(SO4)3 + I2 + H2O')
 ```
-
-
-----
-
-## Observations and comments
 
 ----
 
