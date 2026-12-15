@@ -12,9 +12,49 @@ The GitHub repository [Raku Applications Benchmarks (RAB)](https://github.com/an
 
 Most of RAB's benchmark scripts used come for concrete Raku applications; some are just cool combinations of technologies. Both Raku++ and Mutsu have regularly executed benchmarks, [AS1, TM1], but they are essentially large(r) collections of localized, per computation feature, benchmarks. (And that is both desirable and expected at these development stages.) The benchmarks of RAB, on the other hand, come from complex, composite computational workflows. 
 
+### Document structure 
+
+The document is structured as follows:
+
+1. TL;DR -- just stats and radar (polar?) graph
+2. Benchmark components problem areas summary
+3. Observations and comments
+4. Brief benchmark scripts descriptions with examples
+
+## How to read?
+
+- Just look at following section (and be done)
+- Examine the statistics and read with last section 4.
+- Read the document in full and clone the [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and read its scripts
+
+---
+
+## TL;DR: Speed Comparison Data
+
+### **On 2026-12-13**
+
+*Time is given in seconds.*
+
+<table border="1"><thead><tr><th>computation-type</th><th>script-name</th><th>rakudo</th><th>rakupp</th><th>mutsu</th></tr></thead><tbody><tr><td>association-rules</td><td>Frequent-sets</td><td>2.25</td><td>1.8</td><td>4.23</td></tr><tr><td>clustering</td><td>Find-clusters</td><td>5.82</td><td>7.05</td><td>52.78</td></tr><tr><td>data-ingestion</td><td>File-imports</td><td>1.02</td><td>0.57</td><td>1.92</td></tr><tr><td>graphs</td><td>Grid-graph-shortest-path</td><td>8.76</td><td>6.24</td><td>29.45</td></tr><tr><td>number-theory</td><td>Brute-force-expressions-search</td><td>34.86</td><td>0.25</td><td>6.31</td></tr><tr><td>numeric-word-forms</td><td>Armenian-number-parsing</td><td>3.12</td><td>0.23</td><td>0.89</td></tr><tr><td>numerical-integration</td><td>1D-integrals</td><td>5.68</td><td>2.27</td><td>8.32</td></tr><tr><td>numerical-integration</td><td>nD-integrals</td><td>1.85</td><td>0.42</td><td>1.98</td></tr><tr><td>parsers</td><td>Geographic-names</td><td>0.7</td><td>0.26</td><td>1.24</td></tr><tr><td>prefix-trees</td><td>Trie-creation</td><td>17.21</td><td>28.27</td><td>60.26</td></tr><tr><td>prefix-trees</td><td>Trie-creation-native</td><td>2.06</td><td>1.84</td><td>10.32</td></tr><tr><td>quantile-regression</td><td>Quantile-regression-fittings</td><td>8.4</td><td>3.2</td><td>12.26</td></tr><tr><td>recommender-systems</td><td>Classification</td><td>6.81</td><td>3.3</td><td>11.63</td></tr><tr><td>stoichiometry</td><td>Balance-chemical-equations</td><td>0.46</td><td>0.34</td><td>0.29</td></tr></tbody></table>
+
+The radial-axis-plot is done with logarithm (`.log(10)`) of the time values:
+
+![](https://raw.githubusercontent.com/antononcube/Raku-Application-Benchmarks/main/docs/img/Log10-speed-polar-plot-2026-12-13-dark-mode.png)
+
+
+See the [***older benchmark results***](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Older-benchmark-stats.md)
+
+----
+
+## Benchmark Components Motivation 
+
+In case some readers might see the benchmark components and "random" or "peculiar" here is a summary of the problem domains where these components come from.   
+
 ### Applications
 
-1. Market basket analysis of transactions data
+1. Association Rule Learning of transactions data
+   - Also known as Market basket analysis
+   - Fundamental (and "pure") data mining method
 2. Conversational agents for geographic route finding queries
    - Named Entity Recognition (NER) of geographical locations
    - Graph theory algorithms (for shortest paths in a route network)
@@ -42,31 +82,6 @@ Most of RAB's benchmark scripts used come for concrete Raku applications; some a
    - Using matrix algebra to solve systems of linear equations
 2. Number theory relationships discoveries and verifications
    - Various extensions of integer factorization, GCD, LCM to Gaussian integers or rational numbers  
-
-### Document structure 
-
-The document is structured as follows:
-
-1. TL;DR -- just stats and radar (polar?) graph
-2. Observations and comments
-3. Brief benchmark scripts descriptions
-
----
-
-## TL;DR: Speed Comparison Data
-
-### **On 2026-12-13**
-
-*Time is given in seconds.*
-
-<table border="1"><thead><tr><th>computation-type</th><th>script-name</th><th>rakudo</th><th>rakupp</th><th>mutsu</th></tr></thead><tbody><tr><td>association-rules</td><td>Frequent-sets</td><td>2.25</td><td>1.8</td><td>4.23</td></tr><tr><td>clustering</td><td>Find-clusters</td><td>5.82</td><td>7.05</td><td>52.78</td></tr><tr><td>data-ingestion</td><td>File-imports</td><td>1.02</td><td>0.57</td><td>1.92</td></tr><tr><td>graphs</td><td>Grid-graph-shortest-path</td><td>8.76</td><td>6.24</td><td>29.45</td></tr><tr><td>number-theory</td><td>Brute-force-expressions-search</td><td>34.86</td><td>0.25</td><td>6.31</td></tr><tr><td>numeric-word-forms</td><td>Armenian-number-parsing</td><td>3.12</td><td>0.23</td><td>0.89</td></tr><tr><td>numerical-integration</td><td>1D-integrals</td><td>5.68</td><td>2.27</td><td>8.32</td></tr><tr><td>numerical-integration</td><td>nD-integrals</td><td>1.85</td><td>0.42</td><td>1.98</td></tr><tr><td>parsers</td><td>Geographic-names</td><td>0.7</td><td>0.26</td><td>1.24</td></tr><tr><td>prefix-trees</td><td>Trie-creation</td><td>17.21</td><td>28.27</td><td>60.26</td></tr><tr><td>prefix-trees</td><td>Trie-creation-native</td><td>2.06</td><td>1.84</td><td>10.32</td></tr><tr><td>quantile-regression</td><td>Quantile-regression-fittings</td><td>8.4</td><td>3.2</td><td>12.26</td></tr><tr><td>recommender-systems</td><td>Classification</td><td>6.81</td><td>3.3</td><td>11.63</td></tr><tr><td>stoichiometry</td><td>Balance-chemical-equations</td><td>0.46</td><td>0.34</td><td>0.29</td></tr></tbody></table>
-
-The radial-axis-plot is done with logarithm (`.log(10)`) of the time values:
-
-![](https://raw.githubusercontent.com/antononcube/Raku-Application-Benchmarks/main/docs/img/Log10-speed-polar-plot-2026-12-13-dark-mode.png)
-
-
-See the [***older benchmark results***](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Older-benchmark-stats.md)
 
 ----
 
@@ -115,6 +130,27 @@ In this section the benchmark scripts are briefly described using the same subse
 K-means is the basic one.
 
 **What:** K-means of 1000 3D points is benchmarked.
+
+```raku, eval=FALSE
+#% js
+use Data::Generators;
+use ML::Clustering;
+use JavaScript::D3;
+use Statistics::Distributions;
+
+# Make 2D points data with two clusters using product of Normal distributions
+srand(131);
+my $product1 = ProductDistribution.new([NormalDistribution.new(5, 2.5), NormalDistribution.new(5, 1)]);
+my $product2 = ProductDistribution.new([NormalDistribution.new(9, 1), NormalDistribution.new(10, 1)]);
+my @data = |random-variate($product1, 100), |random-variate($product2, 100);
+
+my %res = find-clusters(@data, 2, prop => 'All', :2000max-steps, learning-parameter => 0.01, min-reassignment-fraction=> 0.01);
+my @data = %res<Clusters>.kv.map( -> $i, @points { @points.map({ <x y group> Z=> [|$_, $i.Str] })».Hash }).flat(1);
+@data.append(%res<MeanPoints>.map({ <x y group> Z=> [|$_, 'mean point'] })».Hash);
+js-d3-list-plot(@data, :650width, :500height, background => 'none', color-scheme => 'Observable10')
+```
+
+![](./Diagrams/Rakudo-vs-Rakupp-vs-Mutsu-benchmarks/2D-clustering-by-K-means.png)
 
 ### Data ingestion
 
@@ -309,3 +345,7 @@ balance-chemical-equation('K2Cr2O7 + H2SO4 + KI = K2SO4 + Cr2(SO4)3 + I2 + H2O')
 [AAp13] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
 
 [AAp14] Anton Antonov, [Math::Regressionizer, Raku package](https://github.com/antononcube/Raku-Math-Regressionizer), (2026), [GitHub/antononcube](https://github.com/antononcube).
+
+### Repositories
+
+[AAr1] Anton Antonov [Raku Applications Benchmarks](https://github.com/antononcube/Raku-Application-Benchmarks), (2026), [GitHub/antononcube](https://github.com/antononcube).
