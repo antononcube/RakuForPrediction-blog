@@ -16,23 +16,23 @@ Most of RAB's benchmark scripts used come for concrete Raku applications; some a
 
 1. Market basket analysis of transactions data
 2. Conversational agents for geographic route finding queries
-  - Named Entity Recognition (NER) of geographical locations
-  - Graph theory algorithms (for shortest paths in a route network)
-  - Geographical data retrieval
+   - Named Entity Recognition (NER) of geographical locations
+   - Graph theory algorithms (for shortest paths in a route network)
+   - Geographical data retrieval
 3. Recommender Systems (RS) for exploratory data analysis
-  - RS can be seen as "first level regression" devices
-  - RS can be used as classifiers
+   - RS can be seen as "first level regression" devices
+   - RS can be used as classifiers
 4. Tries with frequencies for Machine Learning (ML)
-  - Bayesian classifiers
-  - Sequence mining
-  - Temporal chains of events simulations
-  - Spelling correction suggestions
+   - Bayesian classifiers
+   - Sequence mining
+   - Temporal chains of events simulations
+   - Spelling correction suggestions
 5. Quantile regression
-  - Analysis of time series
-  - Powerful outlier detections methods
-  - Time series simulation or extrapolation
+   - Analysis of time series
+   - Powerful outlier detections methods
+   - Time series simulation or extrapolation
 6. Numerical integration
-  - Fundamental for many scientific computations
+   - Fundamental for many scientific computations
 
 ### Cool tech
 
@@ -88,6 +88,7 @@ See the [***older benchmark results***](https://github.com/antononcube/Raku-Appl
 - Some of the scripts include data ingestion, but that inseparable part of machine learning and data science workflows.
   - Hence, separate benchmarks for data ingestion are made.
   - Known average data ingestion timings can subtracted from the overall timings when applicable.  
+- Ideally, at least a few Raku enthusiasts would clone the benchmark repository and run its scripts on regular basis. 
 
 ---
 
@@ -285,24 +286,26 @@ balance-chemical-equation('K2Cr2O7 + H2SO4 + KI = K2SO4 + Cr2(SO4)3 + I2 + H2O')
 
 [AAp2] Anton Antonov, [DSL::Entity::Geographics, Raku package](https://github.com/antononcube/Raku-DSL-Entity-Geographics), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp3] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp3] Anton Antonov, [FunctionalParsers, Raku package](https://github.com/antononcube/Raku-FunctionalParsers), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp4] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp4] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp5] Anton Antonov, [Lingua::NumericWordForms, Raku package](https://github.com/antononcube/Raku-Lingua-NumericWordForms), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
+[AAp5] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp6] Anton Antonov, [ML::AssociationRuleLearning, Raku package](https://github.com/antononcube/Raku-ML-AssociationRuleLearning), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp6] Anton Antonov, [Lingua::NumericWordForms, Raku package](https://github.com/antononcube/Raku-Lingua-NumericWordForms), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp7] Anton Antonov, [ML::Clustering, Raku package](https://github.com/antononcube/Raku-ML-Clustering), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp7] Anton Antonov, [ML::AssociationRuleLearning, Raku package](https://github.com/antononcube/Raku-ML-AssociationRuleLearning), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp8] Anton Antonov, [ML::SparseMatrixRecommender, Raku package](https://github.com/antononcube/Raku-ML-SparseMatrixRecommender), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp8] Anton Antonov, [ML::Clustering, Raku package](https://github.com/antononcube/Raku-ML-Clustering), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp9] Anton Antonov, [ML::TriesWithFrequencies, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp9] Anton Antonov, [ML::SparseMatrixRecommender, Raku package](https://github.com/antononcube/Raku-ML-SparseMatrixRecommender), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp10] Anton Antonov, [ML::TriesWithFrequencies::Native, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies-Native), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp10] Anton Antonov, [ML::TriesWithFrequencies, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp11] Anton Antonov, [Math::NIntegrate, Raku package](https://github.com/antononcube/Raku-Math-NIntegrate), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp11] Anton Antonov, [ML::TriesWithFrequencies::Native, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies-Native), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp12] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp12] Anton Antonov, [Math::NIntegrate, Raku package](https://github.com/antononcube/Raku-Math-NIntegrate), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp12] Anton Antonov, [Math::Regressionizer, Raku package](https://github.com/antononcube/Raku-Math-Regressionizer), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp13] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+
+[AAp14] Anton Antonov, [Math::Regressionizer, Raku package](https://github.com/antononcube/Raku-Math-Regressionizer), (2026), [GitHub/antononcube](https://github.com/antononcube).
