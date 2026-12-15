@@ -6,13 +6,15 @@ December 2026
 
 ## Introduction
 
-In this document is showcased a collection of benchmark scripts and its results of three different Raku implementations over grammar-, mathematical-, and machine learning applications. Those Raku implementations are [Rakudo](https://rakudo.org), [Raku++](https://raku.online/install/), and [Mutsu](https://tokuhirom.github.io/mutsu/#install-section).
+This document presents a collection of benchmark scripts and their results for three Raku implementations across grammar, mathematical, and machine learning applications. The implementations are [Rakudo](https://rakudo.org), [Raku++](https://raku.online/install/), and [Mutsu](https://tokuhirom.github.io/mutsu/#install-section).
 
-The GitHub repository [Raku Applications Benchmarks (RAB)](https://github.com/antononcube/Raku-Application-Benchmarks/) is composed and organized from the perspective of a ***research scientist*** *wanting* to use Raku for doing mathematics, data science, and machine learning. The repository has the benchmark scripts, driver shell scripts, benchmark results data, Jupyter notebooks for data statistics and related plots, and other additional documents and notebooks. 
+The GitHub repository [**Raku Applications Benchmarks, (RAB)**])https://github.com/antononcube/Raku-Application-Benchmarks/( [AAr1] is organized from the perspective of a research scientist who wants to use Raku for mathematics, data science, and machine learning. The repository contains benchmark scripts, driver shell scripts, benchmark results data, Jupyter notebooks for data statistics and plots, and supporting documents and notebooks.
 
-Most of RAB's benchmark scripts used come for concrete Raku applications; some are just cool combinations of technologies. Both Raku++ and Mutsu have regularly executed benchmarks, [AS1, TM1], but they are essentially large(r) collections of localized, per computation feature, benchmarks. (And that is both desirable and expected at these development stages.) The benchmarks of RAB, on the other hand, come from complex, composite computational workflows. 
+Most of RAB's benchmark scripts come from concrete Raku applications; some are interesting combinations of technologies. Both Raku++ and Mutsu have regularly run benchmarks [AS1, TM1], but they are essentially large collections of localized, per-feature benchmarks. This is desirable and expected at these development stages. In contrast, RAB's benchmarks come from complex, composite computational workflows.
 
-### Document structure 
+**Remark:** The document uses "the benchmark" to refer to the complete set of RAB scripts, and "the benchmarks" to refer to the individual components of RAB. The intended meaning should be clear from context.
+
+### Document structure
 
 The document is structured as follows:
 
@@ -23,32 +25,40 @@ The document is structured as follows:
 
 ## How to read?
 
-- Just look at following section (and be done)
-- Examine the statistics and read with last section 4.
-- Read the document in full and clone the [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and read its scripts
+- Just look at the graphs in the next section (and be done)
+- Examine the statistics in the next section and read one of the sections 3 or 4 
+- Read the document in full, clone the [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and read its scripts
 
 ---
 
 ## TL;DR: Speed Comparison Data
 
-### **On 2026-12-13**
+### **On 2026-12-15**
 
 *Time is given in seconds.*
 
-<table border="1"><thead><tr><th>computation-type</th><th>script-name</th><th>rakudo</th><th>rakupp</th><th>mutsu</th></tr></thead><tbody><tr><td>association-rules</td><td>Frequent-sets</td><td>2.25</td><td>1.8</td><td>4.23</td></tr><tr><td>clustering</td><td>Find-clusters</td><td>5.82</td><td>7.05</td><td>52.78</td></tr><tr><td>data-ingestion</td><td>File-imports</td><td>1.02</td><td>0.57</td><td>1.92</td></tr><tr><td>graphs</td><td>Grid-graph-shortest-path</td><td>8.76</td><td>6.24</td><td>29.45</td></tr><tr><td>number-theory</td><td>Brute-force-expressions-search</td><td>34.86</td><td>0.25</td><td>6.31</td></tr><tr><td>numeric-word-forms</td><td>Armenian-number-parsing</td><td>3.12</td><td>0.23</td><td>0.89</td></tr><tr><td>numerical-integration</td><td>1D-integrals</td><td>5.68</td><td>2.27</td><td>8.32</td></tr><tr><td>numerical-integration</td><td>nD-integrals</td><td>1.85</td><td>0.42</td><td>1.98</td></tr><tr><td>parsers</td><td>Geographic-names</td><td>0.7</td><td>0.26</td><td>1.24</td></tr><tr><td>prefix-trees</td><td>Trie-creation</td><td>17.21</td><td>28.27</td><td>60.26</td></tr><tr><td>prefix-trees</td><td>Trie-creation-native</td><td>2.06</td><td>1.84</td><td>10.32</td></tr><tr><td>quantile-regression</td><td>Quantile-regression-fittings</td><td>8.4</td><td>3.2</td><td>12.26</td></tr><tr><td>recommender-systems</td><td>Classification</td><td>6.81</td><td>3.3</td><td>11.63</td></tr><tr><td>stoichiometry</td><td>Balance-chemical-equations</td><td>0.46</td><td>0.34</td><td>0.29</td></tr></tbody></table>
+<table border="1"><thead><tr><th>computation-type</th><th>script-name</th><th>rakudo</th><th>rakupp</th><th>mutsu</th></tr></thead><tbody><tr><td>association-rules</td><td>Frequent-sets</td><td>2.19</td><td>1.52</td><td>3.74</td></tr><tr><td>clustering</td><td>Find-clusters</td><td>7.89</td><td>6.82</td><td>24.92</td></tr><tr><td>data-ingestion</td><td>File-imports</td><td>1.01</td><td>0.56</td><td>1.69</td></tr><tr><td>graphs</td><td>Grid-graph-shortest-path</td><td>8.17</td><td>5.97</td><td>22.4</td></tr><tr><td>number-theory</td><td>Brute-force-expressions-search</td><td>34.98</td><td>0.25</td><td>4.19</td></tr><tr><td>numeric-word-forms</td><td>Armenian-number-parsing</td><td>2.9</td><td>0.24</td><td>0.91</td></tr><tr><td>numerical-integration</td><td>1D-integrals</td><td>5.01</td><td>2.21</td><td>7.32</td></tr><tr><td>numerical-integration</td><td>nD-integrals</td><td>1.61</td><td>0.45</td><td>1.86</td></tr><tr><td>parsers</td><td>Geographic-names</td><td>0.67</td><td>0.28</td><td>1.23</td></tr><tr><td>prefix-trees</td><td>Trie-creation</td><td>16.66</td><td>27.3</td><td>52.48</td></tr><tr><td>prefix-trees</td><td>Trie-creation-native</td><td>1.86</td><td>1.78</td><td>9.58</td></tr><tr><td>quantile-regression</td><td>Quantile-regression-fittings</td><td>7.93</td><td>3.15</td><td>11.15</td></tr><tr><td>recommender-systems</td><td>Classification</td><td>6.51</td><td>3.24</td><td>11.08</td></tr><tr><td>stoichiometry</td><td>Balance-chemical-equations</td><td>0.45</td><td>0.07</td><td>0.31</td></tr></tbody></table>
 
 The radial-axis-plot is done with logarithm (`.log(10)`) of the time values:
 
 ![](https://raw.githubusercontent.com/antononcube/Raku-Application-Benchmarks/main/docs/img/Log10-speed-polar-plot-2026-12-13-dark-mode.png)
 
+### Last five days
+
+![](https://raw.githubusercontent.com/antononcube/Raku-Application-Benchmarks/refs/heads/main/docs/img/Log10-speed-polar-plot-from-2026-12-15-last-5-dark-mode.png)
+
+
+### More data
 
 See the [***older benchmark results***](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Older-benchmark-stats.md)
+
+The statistics are computed with [this Raku Jupyter notebook](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Raku-implementations-speed-stats.ipynb). Also, with [this Python Jupyter notebook](https://github.com/antononcube/Raku-Application-Benchmarks/blob/main/docs/Raku-implementations-speed-stats-Python.ipynb) using a different and more concise workflow .
 
 ----
 
 ## Benchmark Components Motivation 
 
-In case some readers might see the benchmark components and "random" or "peculiar" here is a summary of the problem domains where these components come from.   
+In case some readers might see the benchmark components as "random" or "peculiar" here is a summary of the problem domains where these components come from.   
 
 ### Applications
 
@@ -89,8 +99,8 @@ In case some readers might see the benchmark components and "random" or "peculia
 
 - The main benchmark driver script is run twice.
 - The benchmark statistics are saved for each day since 2020-12-10 (so far). 
-- Raku++ is the fastest on almost all benchmarks.
-- Mutsu evolves fairly dynamically and its stats change most significantly day-to-day.
+- Raku++ is the fastest on almost all benchmark components.
+- Mutsu evolves fairly dynamically and its stats change most significantly day by day.
 - The developers of Raku++ and Mutsu are aware of the RAB benchmark
 - The benchmark data format and statistics are not completely fixed yet.
 - A few more benchmarks were considered
@@ -103,7 +113,7 @@ In case some readers might see the benchmark components and "random" or "peculia
 - Some of the scripts include data ingestion, but that inseparable part of machine learning and data science workflows.
   - Hence, separate benchmarks for data ingestion are made.
   - Known average data ingestion timings can subtracted from the overall timings when applicable.  
-- Ideally, at least a few Raku enthusiasts would clone the benchmark repository and run its scripts on regular basis. 
+- Ideally, at least a few Raku enthusiasts would clone the benchmark [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and run its scripts on regular basis. 
 
 ---
 
@@ -120,7 +130,7 @@ In this section the benchmark scripts are briefly described using the same subse
 > - Which groups of items are frequently bought together? (More than 1000 times or more 0.01%.)
 > - What is the confidence that if peanut butter and jelly are purchased bread is also purchased?
 
-**What:** Frequent sets found with both Apriori and Eclat algorithms are benchmarked using Titanic data.
+**What:** Frequent sets found with both Apriori and Eclat algorithms are benchmarked for Titanic data using the package "ML::AssociationRuleLearning", [AAp8].  
 
 ### Clustering
 
@@ -129,7 +139,7 @@ In this section the benchmark scripts are briefly described using the same subse
 **Why:** Clustering is a fundamental Machine Learning (ML) method. There are multiple clustering algorithms.
 K-means is the basic one.
 
-**What:** K-means of 1000 3D points is benchmarked.
+**What:** K-means of 1000 3D points is benchmarked using the package "ML::Clustering", [AAp9].
 
 ```raku, eval=FALSE
 #% js
@@ -158,7 +168,7 @@ js-d3-list-plot(@data, :650width, :500height, background => 'none', color-scheme
 
 **Why:** Loading data from common interchange formats is a prerequisite for most data-science workflows.
 
-**What:** The same collection of 5,000 three-dimensional points is imported from JSON and CSV files using `Data::Importers`.
+**What:** The same collection of 5,000 three-dimensional points is imported from JSON and CSV files using "Data::Importers", [AAp2].
 
 ### Graph
 
@@ -176,7 +186,7 @@ my $g = Graph::Grid.new(10, 20);
 $g.find-shortest-path('1_1', '8_12')
 ```
 ```
-# [1_1 1_2 1_3 1_4 1_5 1_6 2_6 2_7 3_7 3_8 4_8 4_9 5_9 6_9 7_9 7_10 7_11 7_12 8_12]
+# [1_1 1_2 1_3 1_4 1_5 1_6 1_7 1_8 1_9 1_10 2_10 3_10 3_11 3_12 4_12 5_12 6_12 7_12 8_12]
 ```
 
 ### Number theory
@@ -214,7 +224,7 @@ sub postfix:<!>(UInt:D $n) { [*] 1..$n }
 
 **Why:** Converting between numbers and natural-language forms is useful in multilingual data processing and exercises grammar-based parsing.
 
-**What:** A collection of Armenian number phrases, spanning small values through billions, is parsed into numeric values with `Lingua::NumericWordForms`.
+**What:** A collection of Armenian number phrases, spanning small values through billions, is parsed into numeric values with "Lingua::NumericWordForms", [AAp7].
 
 ```raku
 use Lingua::NumericWordForms;
@@ -236,7 +246,7 @@ use Lingua::NumericWordForms;
 
 **Why:** Numerical integration is a common scientific-computing operation with different accuracy and performance trade-offs among algorithms.
 
-**What:** The benchmark evaluates one-dimensional polynomial, singular, improper, and trigonometric integrals with several quadrature rules, and two- and three-dimensional integrals with Monte Carlo, adaptive, and multidimensional methods.
+**What:** The benchmark evaluates one-dimensional polynomial, singular, improper, and trigonometric integrals with several quadrature rules, and two- and three-dimensional integrals with Monte Carlo, adaptive, and multidimensional methods. Using the package "Math::NIntegrate", [AAp13]
 
 ```raku
 use Math::NIntegrate;
@@ -253,7 +263,7 @@ nintegrate({ $^x.sqrt }, <x 0 10>, method => 'lobatto-kronrod-rule');
 
 **Why:** Parsing semi-structured names is a routine data-cleaning task and tests grammar-based matching over ambiguous input.
 
-**What:** City, state, and country-name variants are parsed with `DSL::Entity::Geographics`; the benchmark records unsuccessful parses across the input collection.
+**What:** City, state, and country-name variants are parsed with "DSL::Entity::Geographics", [AAp3]; the benchmark records unsuccessful parses across the input collection.
 Here is an example of messy geographical location spec (i.e. multi-word names without separating commas):
 
 ```raku
@@ -271,7 +281,7 @@ entity-city-and-state-name('Fort Lauderdale Florida United States of America');
 
 **Why:** Tries are useful for prefix lookup, tokenization, and frequency-based text analysis; their construction highlights both allocation and character-processing costs.
 
-**What:** Tries are built from progressively larger samples of the system word list using the pure-Raku and native implementations of `ML::TriesWithFrequencies`.
+**What:** Tries are built from progressively larger samples of the system word list using the pure-Raku and native implementations of "ML::TriesWithFrequencies", [AAp11], and "ML::TriesWithFrequencies::Native", [AAp12].
 
 
 ```raku
@@ -300,7 +310,7 @@ trie-create-by-split( @words ).shrink.form
 
 **Why:** Quantile regression describes the conditional distribution of a response, rather than only its mean, and is useful for noisy scientific data.
 
-**What:** Multiple quantiles are fitted to synthetic heteroscedastic data using Chebyshev-polynomial and B-spline bases with `Math::Regressionizer`.
+**What:** Multiple quantiles are fitted to synthetic heteroscedastic data using Chebyshev-polynomial and B-spline bases with "Math::Regressionizer", [AAp15].
 
 ![](https://github.com/antononcube/Raku-Math-QuantileRegression/raw/main/docs/img/temp-data-outliers.png)
 
@@ -310,7 +320,7 @@ trie-create-by-split( @words ).shrink.form
 
 **Why:** Recommender-style sparse-matrix methods can also support nearest-neighbor classification from categorical profiles.
 
-**What:** A sparse matrix recommender is built from the Titanic data set and used to predict passenger survival for one profile and a sample of 100 profiles.
+**What:** A sparse matrix recommender is built from the Titanic data set and used to predict passenger survival for one profile and a sample of 100 profiles. Using the package "ML::SparseMatrixRecommender", [AAp10].
 
 ### Stoichiometry
 
@@ -349,31 +359,33 @@ balance-chemical-equation('K2Cr2O7 + H2SO4 + KI = K2SO4 + Cr2(SO4)3 + I2 + H2O')
 
 [AAp1] Anton Antonov, [Chemistry::Stoichiometry, Raku package](https://github.com/antononcube/Raku-Chemistry-Stoichiometry), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp2] Anton Antonov, [DSL::Entity::Geographics, Raku package](https://github.com/antononcube/Raku-DSL-Entity-Geographics), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp2] Anton Antonov, [Data::Importers, Raku package](https://github.com/antononcube/Raku-Data-Importers), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp3] Anton Antonov, [FunctionalParsers, Raku package](https://github.com/antononcube/Raku-FunctionalParsers), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp3] Anton Antonov, [DSL::Entity::Geographics, Raku package](https://github.com/antononcube/Raku-DSL-Entity-Geographics), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp4] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp4] Anton Antonov, [FunctionalParsers, Raku package](https://github.com/antononcube/Raku-FunctionalParsers), (2023-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp5] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp5] Anton Antonov, [Graph, Raku package](https://github.com/antononcube/Raku-Graph), (2024-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp6] Anton Antonov, [Lingua::NumericWordForms, Raku package](https://github.com/antononcube/Raku-Lingua-NumericWordForms), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
+[AAp6] Anton Antonov, [JavaScript::D3, Raku package](https://github.com/antononcube/Raku-JavaScript-D3), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp7] Anton Antonov, [ML::AssociationRuleLearning, Raku package](https://github.com/antononcube/Raku-ML-AssociationRuleLearning), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp7] Anton Antonov, [Lingua::NumericWordForms, Raku package](https://github.com/antononcube/Raku-Lingua-NumericWordForms), (2021-2025), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp8] Anton Antonov, [ML::Clustering, Raku package](https://github.com/antononcube/Raku-ML-Clustering), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp8] Anton Antonov, [ML::AssociationRuleLearning, Raku package](https://github.com/antononcube/Raku-ML-AssociationRuleLearning), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp9] Anton Antonov, [ML::SparseMatrixRecommender, Raku package](https://github.com/antononcube/Raku-ML-SparseMatrixRecommender), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp9] Anton Antonov, [ML::Clustering, Raku package](https://github.com/antononcube/Raku-ML-Clustering), (2022-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp10] Anton Antonov, [ML::TriesWithFrequencies, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp10] Anton Antonov, [ML::SparseMatrixRecommender, Raku package](https://github.com/antononcube/Raku-ML-SparseMatrixRecommender), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp11] Anton Antonov, [ML::TriesWithFrequencies::Native, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies-Native), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp11] Anton Antonov, [ML::TriesWithFrequencies, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies), (2021-2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp12] Anton Antonov, [Math::NIntegrate, Raku package](https://github.com/antononcube/Raku-Math-NIntegrate), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp12] Anton Antonov, [ML::TriesWithFrequencies::Native, Raku package](https://github.com/antononcube/Raku-ML-TriesWithFrequencies-Native), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp13] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp13] Anton Antonov, [Math::NIntegrate, Raku package](https://github.com/antononcube/Raku-Math-NIntegrate), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
-[AAp14] Anton Antonov, [Math::Regressionizer, Raku package](https://github.com/antononcube/Raku-Math-Regressionizer), (2026), [GitHub/antononcube](https://github.com/antononcube).
+[AAp14] Anton Antonov, [Math::NumberTheory, Raku package](https://github.com/antononcube/Raku-Math-NumberTheory), (2025-2026), [GitHub/antononcube](https://github.com/antononcube).
+
+[AAp15] Anton Antonov, [Math::Regressionizer, Raku package](https://github.com/antononcube/Raku-Math-Regressionizer), (2026), [GitHub/antononcube](https://github.com/antononcube).
 
 ### Repositories
 
