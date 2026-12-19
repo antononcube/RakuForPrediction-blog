@@ -110,10 +110,10 @@ In case some readers might see the benchmark components as "random" or "peculiar
     - Knight tour problem solution
     - Finding shortest paths in random graphs
 - Using random data should be done with care 
-- Some of the scripts include data ingestion, but that inseparable part of machine learning and data science workflows.
+- Some of the scripts include data ingestion, but that is inseparable part of machine learning and data science workflows.
   - Hence, separate benchmarks for data ingestion are made.
   - Known average data ingestion timings can subtracted from the overall timings when applicable.  
-- Ideally, at least a few Raku enthusiasts would clone the benchmark [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and run its scripts on regular basis. 
+- Ideally, at least a few Raku enthusiasts would clone the benchmark [repository](https://github.com/antononcube/Raku-Application-Benchmarks), [AAr1], and run its scripts on a regular basis. 
 
 ---
 
