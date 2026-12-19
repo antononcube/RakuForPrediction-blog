@@ -669,8 +669,6 @@ say "Mars samples: {@mars-position.elems}";
 # {Calendar Date (TDB) => A.D. 2011-Jan-01 00:00:00.0000, Date => 2455562.500000000, Vx => 52.8911316614661, Vy => 17.20275088543199, Vz => -0.3163146770116434, X => 111274833.8300378, Y => -337979695.8046334, Z => -6145325.209862754}
 ```
 
-![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/06-mars-orbit-venzel.png)
-
 Plot the trajectory:
 
 ```raku
@@ -681,6 +679,8 @@ js-d3-list-line-plot3d(
     color-palette => '#e8816f'
 )
 ```
+
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/06-mars-orbit-venzel.png)
 
 Mars has a much longer orbital period than Earth—about 687 days—and its synodic period with Earth is about 780 days. The resulting geocentric curve has its own repeating structure, but it does not reproduce Venus’s five-point, eight-year arrangement.
 
