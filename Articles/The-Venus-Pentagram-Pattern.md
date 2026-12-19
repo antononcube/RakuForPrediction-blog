@@ -30,7 +30,7 @@ $$
 
 If we mark the successive inferior conjunctions of Venus—when Venus passes between Earth and the Sun -- the five points nearly form a pentagram. The pattern is not exact: planetary orbits are elliptical, the orbital planes are inclined, and the resonance is approximate. Nevertheless, the geometry is impressive!
 
-This notebook reconstructs that pattern with Raku. We will:
+This document ([notebook](https://github.com/antononcube/RakuForPrediction-blog/blob/main/Notebooks/Jupyter/The-Venus-Pentagram-Pattern.ipynb)) reconstructs that pattern with Raku. We will:
 
 1. retrieve planetary state vectors from [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/);
 2. inspect Earth-centered and Sun-centered trajectories;
@@ -42,7 +42,7 @@ This notebook reconstructs that pattern with Raku. We will:
 
 **Remark:** We go back to using Geo-centric models, but the hypothesis that Earth is flat is not needed or explored here.
 
-**Remark:** The astronomical investigations in this notebook started during- and immediately after I wrote and published ["Day 1 — Chasing the Moon"](https://raku-advent.blog/2026/12/01/day-1-chasing-the-moon/), [AA1]. I looked into Wikipedia articles about [Venus](https://en.wikipedia.org/wiki/Venus) and [Synodic period](https://en.wikipedia.org/wiki/Orbital_period#Synodic_period), articles like ["The 5 petals of Venus and its 8-year cycle"](https://earthsky.org/astronomy-essentials/five-petals-of-venus/), [GO1], and videos like ["Understanding Planetary Motions and Retrograde Motion "](https://www.youtube.com/watch?v=oydxR0Kjsjc), [JKv1].
+**Remark:** The astronomical investigations in this document started during- and immediately after I wrote and published ["Day 1 — Chasing the Moon"](https://raku-advent.blog/2026/12/01/day-1-chasing-the-moon/), [AA1]. I looked into Wikipedia articles about [Venus](https://en.wikipedia.org/wiki/Venus) and [Synodic period](https://en.wikipedia.org/wiki/Orbital_period#Synodic_period), articles like ["The 5 petals of Venus and its 8-year cycle"](https://earthsky.org/astronomy-essentials/five-petals-of-venus/), [GO1], and videos like ["Understanding Planetary Motions and Retrograde Motion "](https://www.youtube.com/watch?v=oydxR0Kjsjc), [JKv1].
 
 ---
 
@@ -100,7 +100,7 @@ The pentagram is most closely associated with the sequence of geocentric conjunc
 
 ## Setup
 
-Load the packages used in the notebook:
+Load the packages used in the document:
 
 ```raku
 use WWW::HorizonsEphemerisSystem;
@@ -111,23 +111,6 @@ use Data::Summarizers;
 use Data::Translators;
 
 use JavaScript::D3;
-```
-
-The D3 helper functions expect D3 and the `d3-3d` extension to be available in the notebook’s JavaScript environment:
-
-```raku
-%%javascript
-require.config({
-  paths: {
-    d3: 'https://d3js.org/d3.v7.min',
-    d3_3d: 'https://unpkg.com/d3-3d@2.0.2/build/d3-3d'
-  }
-});
-
-require(['d3', 'd3_3d'], function (d3, d3_3d) {
-  window.d3 = d3;
-  window.d33d = d3_3d || window.d33d || {};
-});
 ```
 
 The plotting options below use a dark background and suppress most of the decorative axes. The Z dimension is intentionally stretched in several figures. The solar-system orbits are nearly coplanar, so a literal aspect ratio makes their inclination difficult to see.
