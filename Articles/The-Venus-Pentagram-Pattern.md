@@ -285,7 +285,7 @@ js-d3-list-point-plot3d(
 )
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/01-sun-centered-venus-and-earth-orbits.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/01-sun-centered-venus-and-earth-orbits.png)
 
 The expected picture is familiar:
 
@@ -359,7 +359,7 @@ js-d3-list-line-plot3d(
 )
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/02-venus-orbit-venzel.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/02-venus-orbit-venzel.png)
 
 ### Why stretch the Z axis?
 
@@ -407,7 +407,7 @@ js-d3-list-line-plot3d(
 )
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/03-venus-orbit-venzel-with-sun-positions.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/03-venus-orbit-venzel-with-sun-positions.png)
 
 The origin is Earth. The Sun’s points trace the apparent annual path of the Sun around Earth, while Venus’s line records the apparent motion of Venus. The two motions are not independent: the same Earth-centered frame is used for both.
 
@@ -531,7 +531,7 @@ js-d3-list-point-plot3d(
 ).subst('#999','#555',:g)
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/04-earth-venus-chord-plotd-3D.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/04-earth-venus-chord-plotd-3D.png)
 
 The result resembles a woven or fan-like three-dimensional structure. The chords rotate as Earth and Venus progress through their orbits. At particular phases, the relative directions organize themselves into the fivefold pattern associated with Venus.
 
@@ -591,7 +591,7 @@ js-d3-list-line-plot(
 ).subst('.attr("stroke", function(d){ return myColor(d[0]) })', '.attr("stroke", "white")')
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/05-earth-venus-chord-plotd-2D.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/05-earth-venus-chord-plotd-2D.png)
 
 The 2D view removes the small inclination signal and concentrates on the dominant orbital geometry. It is also less visually ambiguous: the apparent pentagram-like structure is easier to compare with the familiar illustrations of the Venus cycle.
 
@@ -669,7 +669,7 @@ say "Mars samples: {@mars-position.elems}";
 # {Calendar Date (TDB) => A.D. 2011-Jan-01 00:00:00.0000, Date => 2455562.500000000, Vx => 52.8911316614661, Vy => 17.20275088543199, Vz => -0.3163146770116434, X => 111274833.8300378, Y => -337979695.8046334, Z => -6145325.209862754}
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/06-mars-orbit-venzel.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/06-mars-orbit-venzel.png)
 
 Plot the trajectory:
 
@@ -716,7 +716,7 @@ js-d3-list-line-plot3d(
 )
 ```
 
-![](./Diagrams/The-Venus-Pentagram-Pattern/07-mercury-orbit-venzel.png)
+![](https://raw.githubusercontent.com/antononcube/RakuForPrediction-blog/main/Articles/Diagrams/The-Venus-Pentagram-Pattern/07-mercury-orbit-venzel.png)
 
 Mercury’s shorter orbital period produces more rapid apparent motion and a different synodic relationship with Earth. It is an excellent control case: the plotting method is unchanged, but the distinctive Venus pattern is absent.
 
