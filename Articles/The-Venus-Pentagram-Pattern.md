@@ -49,6 +49,7 @@ This document ([notebook](https://github.com/antononcube/RakuForPrediction-blog/
 ## What the pentagram represents
 
 Venus has an orbital period of approximately
+
 $$P_V \approx 224.7\ \text{days},$$
 
 while Earth has an orbital period of approximately
